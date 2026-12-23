@@ -33,14 +33,15 @@ git push -u origin main
 ```
 
 ## 5. Deploy: Render (once `/healthz` exists)
-1. New web service from the repo, free plan.
-2. Build command: `pip install uv && uv sync --frozen --no-dev`
-3. Start command: `uv run --no-dev uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-4. Environment variables:
+Use a Render account with no other free web services: free services in one workspace share 750 hours a month, and keeping this one awake takes 744 in January.
+
+1. In Render: **New → Blueprint**, connect GitHub and pick this repo. `render.yaml` sets the free plan, Singapore, the build and start commands and the `/healthz` check.
+2. Paste the Neon `production` string when asked for `DATABASE_URL`.
+3. Add the rest under the service's **Environment** tab when their phase starts (Render asks only on first creation):
 
 | Name | Value |
 |---|---|
-| `DATABASE_URL` | Neon main connection string |
+| `DATABASE_URL` | Neon `production` connection string (asked by the Blueprint) |
 | `PUBLIC_BASE_URL` | Your Render address |
 | `LLM_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai/` |
 | `LLM_MODEL` | `gemini-3.5-flash-lite` |
@@ -49,7 +50,7 @@ git push -u origin main
 | `LLM_FALLBACK_MODEL` | `openai/gpt-oss-120b` |
 | `LLM_FALLBACK_API_KEY` | Groq key |
 
-5. Add a free uptime monitor that opens `/healthz` every 10 minutes. Keep it on until 31 Jan.
+4. Add a free uptime monitor that opens `/healthz` every 10 minutes. Keep it on until 31 Jan.
 
 ## 6. Start building
 Run `claude` in the project folder and paste:

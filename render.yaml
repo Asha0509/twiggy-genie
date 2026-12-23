@@ -1,0 +1,15 @@
+# Render Blueprint: New → Blueprint in the Render dashboard, then pick this repo.
+services:
+  - type: web
+    runtime: python
+    name: twiggy-genie
+    plan: free
+    region: singapore # same region as the Neon database
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run --no-dev uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      # sync: false makes Render ask for the value in the dashboard, so no secret is in git.
+      # Render asks only when the Blueprint is first created; add later keys in the dashboard.
+      - key: DATABASE_URL
+        sync: false
