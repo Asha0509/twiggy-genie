@@ -15,7 +15,7 @@ Finish and deploy each phase before starting the next. If time runs short, cut f
 - [ ] Finish `docs/SETUP.md`: Neon done; Gemini and Groq keys still to add
 - [x] `.gitignore` covers the AI-tool folders and `*:Zone.Identifier` files before the first commit
 - [x] Settings, tables, seed, `/healthz` (seed: 120 restaurants, 3,000 dishes on Neon production)
-- [ ] Push the public repo and deploy
+- [x] Push the public repo and deploy (Render, Singapore; `/healthz` live)
 
 **Check:** the seed reports 120 restaurants and 3,000 dishes, and `/healthz` answers on the live URL.
 
