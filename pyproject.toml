@@ -1,0 +1,40 @@
+[project]
+name = "twiggy-genie"
+version = "0.1.0"
+description = "Order food from any AI assistant, over MCP"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "argon2-cffi",
+  "fastapi",
+  "mcp>=2",
+  "openai",
+  "psycopg[binary]",
+  "pydantic-settings",
+  "sqlalchemy>=2",
+  "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = ["mypy", "pytest", "pytest-asyncio", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+per-file-ignores = { "tests/*" = ["S101", "S105", "S106"] }
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"

@@ -1,0 +1,36 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.claude/settings.local.json
+
+# Windows download markers
+*:Zone.Identifier
+
+# Agent-skill installs: local tooling, not part of the project
+.adal/
+.agents/
+.aider-desk/
+.bob/
+.codeartsdoer/
+.codebuddy/
+.codemaker/
+.continue/
+.forge/
+.inferencesh/
+.jazz/
+.kode/
+.lingma/
+.moxby/
+.neovate/
+.terramind/
+.tinycloud/
+.trae/
+skills-lock.json
+.claude/skills/
