@@ -4,8 +4,8 @@ Order food from any AI assistant. Twiggy Genie is a food-ordering backend, a rem
 
 > "Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian."
 
-- **Live app:** https://twiggy-genie-5ulg.onrender.com
-- **MCP endpoint:** https://twiggy-genie-5ulg.onrender.com/mcp (from Phase 2)
+- **Live app:** https://twiggy-genie-8i2f.onrender.com
+- **MCP endpoint:** https://twiggy-genie-8i2f.onrender.com/mcp (from Phase 2)
 
 ## What makes it safe
 - Diet and allergen rules are checked in server code when a dish is added, previewed and ordered.
