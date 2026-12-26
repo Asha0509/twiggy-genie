@@ -154,7 +154,8 @@ def cancel_order(order_id: str) -> schemas.OrderOut:
     return _run(lambda db, u: orders.cancel(db, u, order_id))
 
 
-_hosts = ["localhost:*", "127.0.0.1:*", _host.netloc]
+# Plain "localhost" is the Host of Genie's in-process calls.
+_hosts = ["localhost", "localhost:*", "127.0.0.1:*", _host.netloc]
 mcp_app = mcp.streamable_http_app(
     # Stateless: no session to lose when the free server sleeps or restarts.
     stateless_http=True,

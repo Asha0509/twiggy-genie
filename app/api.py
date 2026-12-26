@@ -1,16 +1,26 @@
 """REST routes for the web page and the eval token. Same services as the MCP tools."""
 
-from collections.abc import Iterator
-from typing import Annotated
+import json
+import logging
+import uuid
+from collections.abc import AsyncIterator, Iterator
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Query, Response
-from pydantic import BaseModel
+import anyio.to_thread
+import httpx2
+from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Query, Request, Response
+from fastapi.responses import StreamingResponse
+from mcp import Client
+from mcp.client.streamable_http import streamable_http_client
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app import schemas
+from app.agent import loop
+from app.agent.llm import LLM
 from app.db import SessionLocal
 from app.models import User
-from app.services import cart, catalog, orders, users
+from app.services import cart, catalog, chat, orders, users
 
 COOKIE = "tg_session"
 router = APIRouter(prefix="/api")
@@ -169,3 +179,75 @@ def track(order_id: str, user: Me, db: Db) -> schemas.OrderOut:
 @router.post("/orders/{order_id}/cancel")
 def cancel(order_id: str, user: Me, db: Db) -> schemas.OrderOut:
     return orders.cancel(db, user, order_id)
+
+
+class ChatIn(BaseModel):
+    chat_id: uuid.UUID
+    message: str = Field(min_length=1, max_length=2000)
+
+
+_llm: LLM | None = None
+log = logging.getLogger(__name__)
+
+
+def _sse(event: dict[str, Any]) -> str:
+    return f"data: {json.dumps(event, default=str)}\n\n"
+
+
+@router.post("/chat")
+def chat_turn(
+    data: ChatIn,
+    request: Request,
+    user: Me,
+    raw: Annotated[str | None, Depends(_raw_token)],
+) -> StreamingResponse:
+    """One Genie turn, streamed as server-sent events: text, tool calls and the cart."""
+    global _llm
+    _llm = _llm or LLM()
+    llm, app, profile, user_id = _llm, request.app, users.profile(user).model_dump(), user.id
+
+    def load() -> list[dict[str, Any]]:
+        with SessionLocal() as db:
+            return chat.load(db, user_id, data.chat_id)
+
+    def save(messages: list[dict[str, Any]]) -> None:
+        with SessionLocal() as db:
+            chat.save(db, user_id, data.chat_id, messages)
+
+    async def stream() -> AsyncIterator[str]:
+        history = await anyio.to_thread.run_sync(load)
+        new: list[dict[str, Any]] = []
+        # Genie calls our own /mcp in-process, with the user's own token: same guardrails.
+        http = httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=app),
+            headers={"Authorization": f"Bearer {raw}"},
+            timeout=60,
+        )
+        try:
+            async with Client(
+                streamable_http_client("http://localhost/mcp", http_client=http)
+            ) as c:
+                async for event in loop.run_turn(llm, c, profile, history, data.message, new):
+                    yield _sse(event)
+                yield _sse(await loop.cart_event(c))
+        except Exception:
+            log.exception("chat turn failed")
+            sorry = "Sorry, something went wrong on my side. Please try again."
+            new.append({"role": "assistant", "content": sorry})
+            yield _sse({"type": "text", "text": sorry})
+        finally:
+            if new:
+                await anyio.to_thread.run_sync(save, new)
+        yield _sse({"type": "done"})
+
+    return StreamingResponse(stream(), media_type="text/event-stream")
+
+
+@router.get("/chat/{chat_id}")
+def chat_history(chat_id: uuid.UUID, user: Me, db: Db) -> list[dict[str, str]]:
+    """The visible part of a chat, for the page after a reload."""
+    return [
+        {"role": m["role"], "content": m["content"]}
+        for m in chat.load(db, user.id, chat_id)
+        if m["role"] in ("user", "assistant") and m.get("content")
+    ]

@@ -13,3 +13,5 @@ services:
       # Render asks only when the Blueprint is first created; add later keys in the dashboard.
       - key: DATABASE_URL
         sync: false
+      - key: PUBLIC_BASE_URL # the service's own URL; the MCP server refuses other hosts
+        sync: false

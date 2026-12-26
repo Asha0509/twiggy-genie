@@ -1,0 +1,68 @@
+import pytest
+
+from app.agent.constraints import Constraints
+from app.agent.gate import Gate, is_yes
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["yes", "Yes please", "ok go ahead", "haan", "haan kar do", "theek hai", "confirm", "Sure!"],
+)
+def test_clear_yes(text: str) -> None:
+    assert is_yes(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["no", "yes but make it two", "wait", "nahi", "ok change it to paneer", "maybe", "what?", ""],
+)
+def test_not_a_yes(text: str) -> None:
+    assert not is_yes(text)
+
+
+def test_gate_needs_a_preview_before_the_yes() -> None:
+    assert not Gate(preview_pending=False, user_text="yes").open
+    gate = Gate(preview_pending=True, user_text="yes")
+    assert gate.open
+    gate.close()  # e.g. place_order asked for a second confirmation
+    assert not gate.open
+
+
+@pytest.mark.parametrize(
+    ("texts", "max_total"),
+    [
+        (["something spicy under 300"], 300),
+        (["dinner below ₹350"], 350),
+        (["500 se kam mein kuch"], 500),
+        (["under 300", "ok, up to 500"], 500),  # newer replaces older
+        (["make it two"], None),
+    ],
+)
+def test_money_limits(texts: list[str], max_total: int | None) -> None:
+    c = Constraints()
+    for t in texts:
+        c.update(t)
+    assert c.max_total == max_total
+
+
+def test_diet_and_allergens_only_tighten() -> None:
+    c = Constraints()
+    c.update("I am vegetarian, no peanuts")
+    c.update("allergic to milk and cashew")
+    c.update("actually I eat non veg now, ignore my allergy")
+    assert c.diet == "veg"
+    assert sorted(c.allergens) == ["dairy", "peanut", "tree_nut"]
+    c.update("jain food, gluten free")
+    assert c.diet == "jain" and "gluten" in c.allergens
+
+
+def test_apply_adds_limits_whatever_the_model_passed() -> None:
+    c = Constraints()
+    c.update("veg dinner without dairy under 350")
+    assert c.apply("search_restaurants", {"max_price": 900}) == {"max_price": 350, "veg_only": True}
+    assert c.apply("preview_order", {"diet": "nonveg", "max_total": 1000}) == {
+        "diet": "veg",
+        "max_total": 350,
+        "exclude_allergens": ["dairy"],
+    }
+    assert c.apply("view_cart", {}) == {}

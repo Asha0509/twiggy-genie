@@ -1,4 +1,7 @@
 import os
+import socket
+import threading
+import time
 from collections.abc import Callable, Iterator
 
 import pytest
@@ -12,10 +15,12 @@ if not _test or _test == _file.get("DATABASE_URL"):
     raise pytest.UsageError("Set TEST_DATABASE_URL in .env to a separate database: tests wipe it.")
 os.environ["DATABASE_URL"] = _test
 
+import uvicorn  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from app import schemas  # noqa: E402
 from app.db import SessionLocal, engine  # noqa: E402
+from app.main import app  # noqa: E402
 from app.models import Base, User  # noqa: E402
 from app.seed import seed  # noqa: E402
 from app.services import users  # noqa: E402
@@ -58,3 +63,19 @@ def make_user(db: Session) -> MakeUser:
         return user, token
 
     return make
+
+
+@pytest.fixture(scope="session")
+def base_url() -> Iterator[str]:
+    """The whole app on a real port, so tests talk to it like an outside client."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(app, port=port, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    while not server.started:
+        time.sleep(0.05)
+    yield f"http://127.0.0.1:{port}"
+    server.should_exit = True
+    thread.join()
