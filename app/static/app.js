@@ -143,12 +143,27 @@ function newChatId() {
   return id;
 }
 
+function greet() {
+  const hour = new Date().getHours();
+  const part = hour < 5 ? "Up late" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const name = profile.name === "Eval user" ? "" : `, ${profile.name.split(" ")[0]}`;
+  $("#hello-title").textContent = `${part}${name}.`;
+  const avoid = profile.allergens.length ? ` and keep out ${profile.allergens.map((a) => a.replace("_", " ")).join(", ")}` : "";
+  $("#hello-text").replaceChildren(
+    "Tell me what you feel like. I only pick dishes that are ",
+    el("b", { textContent: profile.diet === "nonveg" ? "on your menu" : profile.diet }),
+    `${avoid}, and nothing is ordered until you say yes.`,
+  );
+}
+
 function showStarters(show) {
   const box = $("#starters");
   box.hidden = !show;
+  $("#hello").hidden = !show;
   if (!show) return;
+  greet();
   const hour = new Date().getHours();
-  const meal = hour < 11 ? "breakfast" : hour < 16 ? "lunch" : hour < 19 ? "snack" : "dinner";
+  const meal = hour < 5 ? "a late-night bite" : hour < 11 ? "breakfast" : hour < 16 ? "lunch" : hour < 19 ? "an evening snack" : "dinner";
   const ideas = [
     `Something spicy for ${meal}, under ₹300`,
     profile.diet === "jain" ? "A light Jain lunch" : "Surprise me",

@@ -251,6 +251,12 @@ legend { font-size: 0.85rem; color: var(--ink-2); margin-bottom: 0.4rem; padding
   padding: 0.5rem;
 }
 
+.hello { max-width: 44rem; width: 100%; margin: auto auto 1.5rem; }
+.hello h2 { font: 500 clamp(1.8rem, 3.5vw, 2.6rem)/1.1 var(--serif); letter-spacing: -0.02em; margin: 0 0 0.6rem; }
+.hello p { color: var(--ink-2); max-width: 36rem; margin: 0; }
+.hello b { color: var(--ink); font-weight: 600; }
+.log:empty { flex: 0; padding: 0; }
+
 .starters { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 44rem; margin: 0 auto 0.8rem; width: 100%; }
 .starters button {
   background: var(--card);
