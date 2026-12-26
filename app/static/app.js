@@ -54,6 +54,7 @@ const foodMark = (vegType) => el("span", { className: `mark-food ${vegType || "v
 // ---------- Signed out ----------
 
 async function showWelcome() {
+  $("#boot").hidden = true;
   $("#app").hidden = true;
   $("#welcome").hidden = false;
   const { cities, allergens } = await api("/api/options");
@@ -111,6 +112,7 @@ async function start() {
   } catch {
     return showWelcome();
   }
+  $("#boot").hidden = true;
   $("#welcome").hidden = true;
   $("#app").hidden = false;
   const limits = [profile.city, profile.diet, ...profile.allergens.map((a) => "no " + a.replace("_", " "))];
