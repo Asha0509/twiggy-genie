@@ -10,10 +10,10 @@ from typing import Any
 
 from app.rules import ALLERGEN_ALIASES, ALLERGENS, stricter_diet  # pure tables and rules
 
-# English and Hinglish ways to state a money limit.
+# English and Hinglish ways to state a money limit. "within 30 minutes" is time, not money.
 _LIMIT = re.compile(
     r"(?:under|below|within|less than|max(?:imum)?|up ?to|budget(?: of| is)?|not more than|"
-    r"tak|se kam|ke andar|andar)\s*(?:rs\.?|₹|inr)?\s*(\d{2,6})"
+    r"tak|se kam|ke andar|andar)\s*(?:rs\.?|₹|inr)?\s*(\d{2,6})(?!\d|\s*(?:min|hour|hr|km))"
     r"|(?:rs\.?|₹)?\s*(\d{2,6})\s*(?:rs|rupees?)?\s*(?:se kam|ke andar|tak|or less|max)",
     re.IGNORECASE,
 )

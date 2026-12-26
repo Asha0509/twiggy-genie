@@ -1,14 +1,17 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api import router
 from app.errors import AppError
 from app.mcp_server import mcp, mcp_app
 
 STATUS = {"NOT_FOUND": 404, "LOGIN_FAILED": 401}
+STATIC = Path(__file__).parent / "static"
 
 
 @asynccontextmanager
@@ -34,5 +37,11 @@ def healthz() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/", include_in_schema=False)
+def index() -> FileResponse:
+    return FileResponse(STATIC / "index.html")
+
+
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 # Last, so the routes above win. The MCP app serves /mcp itself, so it mounts at the root.
 app.mount("/", mcp_app)

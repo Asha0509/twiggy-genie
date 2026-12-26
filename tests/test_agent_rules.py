@@ -36,6 +36,8 @@ def test_gate_needs_a_preview_before_the_yes() -> None:
         (["500 se kam mein kuch"], 500),
         (["under 300", "ok, up to 500"], 500),  # newer replaces older
         (["make it two"], None),
+        (["something that arrives within 30 minutes"], None),  # time, not money
+        (["spicy under 300, arrives in under 30 mins"], 300),
     ],
 )
 def test_money_limits(texts: list[str], max_total: int | None) -> None:

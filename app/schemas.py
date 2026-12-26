@@ -125,6 +125,7 @@ class Line(BaseModel):
     name: str
     price: int
     quantity: int
+    veg_type: str | None = None  # for the veg and non-veg marks; absent on early orders
 
 
 class CartOut(BaseModel):

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Twiggy Genie</title>
+  <meta name="description" content="Order food by message. Your diet and allergies are checked by the kitchen, not by luck.">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <!-- Signed out -->
+  <main id="welcome" class="welcome" hidden>
+    <section class="pitch">
+      <p class="brand">twiggy<span>genie</span></p>
+      <h1>Dinner, by message.</h1>
+      <p class="lede">Tell Genie what you feel like. It searches, fills your bill and waits for your
+        yes. Your diet, allergies and budget are checked by the kitchen's own rules, every time.</p>
+      <ul class="facts">
+        <li><b>120</b> kitchens across 6 cities</li>
+        <li><b>0</b> orders without your yes</li>
+        <li>Works in <b>Hinglish</b> too: “kuch spicy, 300 se kam”</li>
+      </ul>
+    </section>
+
+    <section class="door">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="guest">Try it</button>
+        <button role="tab" aria-selected="false" data-tab="login">Log in</button>
+        <button role="tab" aria-selected="false" data-tab="signup">Sign up</button>
+      </div>
+
+      <form id="guest" class="panel" data-panel="guest">
+        <p class="hint">No account needed. Pick a city and what you eat.</p>
+        <label>City <select name="city" required></select></label>
+        <fieldset class="diet">
+          <legend>I eat</legend>
+          <label><input type="radio" name="diet" value="veg" checked> Veg</label>
+          <label><input type="radio" name="diet" value="jain"> Jain</label>
+          <label><input type="radio" name="diet" value="eggetarian"> Egg</label>
+          <label><input type="radio" name="diet" value="nonveg"> Everything</label>
+        </fieldset>
+        <fieldset class="allergens">
+          <legend>Allergic to</legend>
+        </fieldset>
+        <button class="primary" type="submit">Start ordering</button>
+      </form>
+
+      <form id="login" class="panel" data-panel="login" hidden>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+        <button class="primary" type="submit">Log in</button>
+      </form>
+
+      <form id="signup" class="panel" data-panel="signup" hidden>
+        <label>Name <input name="name" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+        <label>Delivery address <input name="address" autocomplete="street-address" required></label>
+        <div class="row">
+          <label>City <select name="city" required></select></label>
+          <label>Diet
+            <select name="diet">
+              <option value="veg">Veg</option><option value="jain">Jain</option>
+              <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option>
+            </select>
+          </label>
+        </div>
+        <fieldset class="allergens"><legend>Allergic to</legend></fieldset>
+        <label>Usual budget, ₹ <input name="budget" type="number" min="1" placeholder="optional"></label>
+        <button class="primary" type="submit">Create account</button>
+      </form>
+      <p class="error" id="door-error" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- Signed in -->
+  <div id="app" class="app" hidden>
+    <header class="bar">
+      <p class="brand">twiggy<span>genie</span></p>
+      <p class="who" id="who"></p>
+      <button class="ghost" id="new-chat" title="Start a new chat">New chat</button>
+      <button class="ghost" id="logout">Log out</button>
+    </header>
+
+    <main class="chat" aria-live="polite">
+      <ol id="log" class="log"></ol>
+      <div id="starters" class="starters"></div>
+      <form id="composer" class="composer">
+        <button type="button" id="mic" class="mic" title="Speak" aria-label="Speak your order" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0M12 17v4m-3 0h6"/></svg>
+        </button>
+        <textarea id="text" rows="1" maxlength="2000" placeholder="What are you in the mood for?" aria-label="Message"></textarea>
+        <button class="send" type="submit" aria-label="Send">Send</button>
+      </form>
+    </main>
+
+    <aside class="side" id="side">
+      <button class="sheet-handle" id="sheet-handle" aria-expanded="false" aria-controls="side">
+        <span>Your bill</span><b id="handle-total">empty</b>
+      </button>
+      <section class="bill" aria-label="Your bill">
+        <header>
+          <p class="bill-title">BILL</p>
+          <p class="bill-rest" id="bill-rest">Nothing yet</p>
+        </header>
+        <ul id="bill-items" class="bill-items"></ul>
+        <dl class="bill-sum" id="bill-sum" hidden>
+          <div><dt>Total</dt><dd id="bill-total"></dd></div>
+          <div><dt>Arrives in</dt><dd id="bill-eta"></dd></div>
+        </dl>
+        <p class="bill-note">Prices are the menu's. No fees, no surprises.</p>
+      </section>
+
+      <section class="track" id="track" hidden aria-label="Your order">
+        <p class="track-title">Order <span id="track-id"></span></p>
+        <ol id="track-steps" class="steps"></ol>
+        <p class="track-eta" id="track-eta"></p>
+      </section>
+
+      <label class="speak"><input type="checkbox" id="speak"> Read replies aloud</label>
+    </aside>
+  </div>
+</body>
+</html>

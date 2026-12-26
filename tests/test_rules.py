@@ -104,6 +104,8 @@ def test_order_status_over_time() -> None:
     assert at == ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "DELIVERED"]
     assert rules.order_status(t0, 40, t0 + timedelta(seconds=30), 60) == "OUT_FOR_DELIVERY"
     assert rules.order_status(t0, 40, t0, 1, cancelled_at=t0) == "CANCELLED"
+    # A clock a moment behind placed_at (clock sync) must not crash.
+    assert rules.order_status(t0, 40, t0 - timedelta(seconds=1), 1) == "PLACED"
     assert rules.timeline(t0, 40, 2)[-1] == ("DELIVERED", t0 + timedelta(minutes=20))
 
 

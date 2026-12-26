@@ -116,5 +116,5 @@ def test_chat_history_is_private(base_url: str, make_user: MakeUser) -> None:
     theirs = httpx2.get(
         f"{base_url}/api/chat/{chat_id}", headers={"Authorization": f"Bearer {other}"}
     )
-    assert [m["content"] for m in mine.json()] == ["hi", "Hello!"]
+    assert [m["text"] for m in mine.json()] == ["hi", "Hello!"]
     assert theirs.json() == []

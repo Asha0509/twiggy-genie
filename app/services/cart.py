@@ -31,7 +31,10 @@ def to_out(db: Session, user: User, cart: Cart | None) -> schemas.CartOut:
     rows = lines(db, cart) if cart else []
     rest = db.get(Restaurant, cart.restaurant_id) if cart and cart.restaurant_id else None
     items = [
-        schemas.Line(dish_id=d.id, name=d.name, price=d.price, quantity=i.quantity) for i, d in rows
+        schemas.Line(
+            dish_id=d.id, name=d.name, price=d.price, quantity=i.quantity, veg_type=d.veg_type
+        )
+        for i, d in rows
     ]
     eta = None
     if rest and rows:

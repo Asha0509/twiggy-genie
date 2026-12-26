@@ -15,7 +15,7 @@ from mcp.client.streamable_http import streamable_http_client
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app import schemas
+from app import rules, schemas
 from app.agent import loop
 from app.agent.llm import LLM
 from app.db import SessionLocal
@@ -66,9 +66,21 @@ def _set_cookie(response: Response, token: str) -> schemas.TokenOut:
     return schemas.TokenOut(token=token)
 
 
+@router.get("/options")
+def options() -> dict[str, list[str]]:
+    """Choices for the sign-up form, from the same tables the server validates against."""
+    return {"cities": list(rules.CITY_CENTRES), "allergens": list(rules.ALLERGENS)}
+
+
 @router.post("/eval/token")
 def eval_token(data: schemas.EvalTokenIn, db: Db) -> schemas.TokenOut:
     return schemas.TokenOut(token=users.create_eval_user(db, data))
+
+
+@router.post("/guest")
+def guest(data: schemas.EvalTokenIn, db: Db, response: Response) -> schemas.TokenOut:
+    """Try Genie without an account: the same kind of user as an eval token, in a cookie."""
+    return _set_cookie(response, users.create_eval_user(db, data))
 
 
 @router.post("/signup")
@@ -176,6 +188,31 @@ def track(order_id: str, user: Me, db: Db) -> schemas.OrderOut:
     return orders.track(db, user, order_id)
 
 
+@router.get("/orders/{order_id}/events")
+def order_events(order_id: str, user: Me) -> StreamingResponse:
+    """Live tracking (G3): pushes the order each time its status changes, until it ends."""
+    user_id = user.id
+
+    def current() -> schemas.OrderOut:
+        with SessionLocal() as db:
+            return orders.track(db, db.get_one(User, user_id), order_id)
+
+    async def stream() -> AsyncIterator[str]:
+        last = None
+        # ponytail: polls the computed status every 3 s; a timer per status would avoid it.
+        for _ in range(1200):  # at most an hour per connection; the browser reconnects
+            order = await anyio.to_thread.run_sync(current)
+            if order.status != last:
+                last = order.status
+                yield _sse({"type": "order", "order": order.model_dump(mode="json")})
+            if order.status in ("DELIVERED", "CANCELLED"):
+                return
+            await anyio.sleep(3)
+
+    current()  # NOT_FOUND before the stream starts, for another user's ID
+    return StreamingResponse(stream(), media_type="text/event-stream")
+
+
 @router.post("/orders/{order_id}/cancel")
 def cancel(order_id: str, user: Me, db: Db) -> schemas.OrderOut:
     return orders.cancel(db, user, order_id)
@@ -244,10 +281,12 @@ def chat_turn(
 
 
 @router.get("/chat/{chat_id}")
-def chat_history(chat_id: uuid.UUID, user: Me, db: Db) -> list[dict[str, str]]:
-    """The visible part of a chat, for the page after a reload."""
-    return [
-        {"role": m["role"], "content": m["content"]}
-        for m in chat.load(db, user.id, chat_id)
-        if m["role"] in ("user", "assistant") and m.get("content")
-    ]
+def chat_history(chat_id: uuid.UUID, user: Me, db: Db) -> list[dict[str, Any]]:
+    """What the page showed: messages and tool notes, for a reload."""
+    shown: list[dict[str, Any]] = []
+    for m in chat.load(db, user.id, chat_id):
+        if m.get("event"):
+            shown.append(m["event"])
+        elif m["role"] in ("user", "assistant") and m.get("content"):
+            shown.append({"type": "text", "role": m["role"], "text": m["content"]})
+    return shown

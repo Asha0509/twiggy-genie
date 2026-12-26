@@ -16,6 +16,8 @@ from app.agent.llm import LLM
 from app.agent.prompt import system_prompt
 
 MAX_TOOL_CALLS = 10
+# What the model sees of a stored message. "gate" and "event" are our own bookkeeping.
+MODEL_KEYS = {"role", "content", "tool_calls", "tool_call_id"}
 NOT_CONFIRMED = json.dumps(
     {
         "code": "USER_CONFIRMATION_NEEDED",
@@ -44,7 +46,7 @@ def _for_model(history: list[dict[str, Any]], keep: int = 40) -> list[dict[str, 
     recent = history[-keep:]
     while recent and recent[0].get("role") != "user":
         recent = recent[1:]
-    return [{k: v for k, v in m.items() if k != "gate"} for m in recent]
+    return [{k: v for k, v in m.items() if k in MODEL_KEYS} for m in recent]
 
 
 async def run_turn(
@@ -122,6 +124,8 @@ async def run_turn(
             tool_msg: dict[str, Any] = {"role": "tool", "tool_call_id": call.id, "content": content}
             if mark:
                 tool_msg["gate"] = mark
+            if event:
+                tool_msg["event"] = event  # lets the page redraw the tool note after a reload
             remember(tool_msg)
             if event:
                 yield event

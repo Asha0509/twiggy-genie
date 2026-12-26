@@ -139,7 +139,8 @@ def order_status(
     """Status is computed from time, never stored."""
     if cancelled_at is not None:
         return "CANCELLED"
-    share = (now - placed_at).total_seconds() / 60 * speed / eta
+    # max(0, ...): a clock a moment behind placed_at still means PLACED.
+    share = max(0.0, (now - placed_at).total_seconds() / 60 * speed / eta)
     return [name for name, start in STATUSES if share >= start][-1]
 
 
