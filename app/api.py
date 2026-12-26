@@ -20,6 +20,7 @@ from app.agent import loop
 from app.agent.llm import LLM
 from app.db import SessionLocal
 from app.models import User
+from app.ratelimit import limit
 from app.services import cart, catalog, chat, orders, users
 
 COOKIE = "tg_session"
@@ -72,23 +73,23 @@ def options() -> dict[str, list[str]]:
     return {"cities": list(rules.CITY_CENTRES), "allergens": list(rules.ALLERGENS)}
 
 
-@router.post("/eval/token")
+@router.post("/eval/token", dependencies=[Depends(limit("users", 60))])
 def eval_token(data: schemas.EvalTokenIn, db: Db) -> schemas.TokenOut:
     return schemas.TokenOut(token=users.create_eval_user(db, data))
 
 
-@router.post("/guest")
+@router.post("/guest", dependencies=[Depends(limit("users", 60))])
 def guest(data: schemas.EvalTokenIn, db: Db, response: Response) -> schemas.TokenOut:
     """Try Genie without an account: the same kind of user as an eval token, in a cookie."""
     return _set_cookie(response, users.create_eval_user(db, data))
 
 
-@router.post("/signup")
+@router.post("/signup", dependencies=[Depends(limit("users", 60))])
 def signup(data: schemas.SignupIn, db: Db, response: Response) -> schemas.TokenOut:
     return _set_cookie(response, users.signup(db, data))
 
 
-@router.post("/login")
+@router.post("/login", dependencies=[Depends(limit("login", 10))])
 def login(data: schemas.LoginIn, db: Db, response: Response) -> schemas.TokenOut:
     return _set_cookie(response, users.login(db, data))
 
@@ -231,7 +232,7 @@ def _sse(event: dict[str, Any]) -> str:
     return f"data: {json.dumps(event, default=str)}\n\n"
 
 
-@router.post("/chat")
+@router.post("/chat", dependencies=[Depends(limit("chat", 12))])
 def chat_turn(
     data: ChatIn,
     request: Request,

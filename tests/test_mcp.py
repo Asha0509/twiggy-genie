@@ -76,6 +76,16 @@ def test_eval_token_endpoint(base_url: str) -> None:
     assert bad.status_code == 422 and "Bengaluru" in bad.text
 
 
+def test_login_is_rate_limited(base_url: str) -> None:
+    codes = [
+        httpx2.post(
+            f"{base_url}/api/login", json={"email": "x@example.com", "password": "wrong pass"}
+        ).status_code
+        for _ in range(11)
+    ]
+    assert codes == [401] * 10 + [429]
+
+
 def test_requests_without_a_valid_token_are_refused(base_url: str) -> None:
     for headers in ({}, {"Authorization": "Bearer made-up"}):
         r = httpx2.post(f"{base_url}/mcp", json={}, headers=headers)
