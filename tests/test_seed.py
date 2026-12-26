@@ -6,7 +6,7 @@ from app.seed import EXPECTED, seed
 
 
 def test_seed_is_repeatable_and_restores_dataset_values(db: Session) -> None:
-    # The engine fixture already ran the seed once; this test runs it a second time.
+    # The session fixture already ran the seed once; this test runs it a second time.
     dish = db.get(Dish, "D0001")
     assert dish is not None
     dish.price = 1
