@@ -2,6 +2,7 @@ import pytest
 
 from app.agent.constraints import Constraints
 from app.agent.gate import Gate, is_yes
+from app.agent.loop import simple_schema
 
 
 @pytest.mark.parametrize(
@@ -68,3 +69,25 @@ def test_apply_adds_limits_whatever_the_model_passed() -> None:
         "exclude_allergens": ["dairy"],
     }
     assert c.apply("view_cart", {}) == {}
+
+
+def test_simple_schema_flattens_optional_fields() -> None:
+    schema = {
+        "type": "object",
+        "title": "args",
+        "properties": {
+            "max_total": {
+                "anyOf": [{"type": "integer", "minimum": 1}, {"type": "null"}],
+                "default": None,
+                "description": "limit",
+            },
+            "diet": {"anyOf": [{"enum": ["veg", "jain"], "type": "string"}, {"type": "null"}]},
+        },
+    }
+    assert simple_schema(schema) == {
+        "type": "object",
+        "properties": {
+            "max_total": {"type": "integer", "minimum": 1, "description": "limit"},
+            "diet": {"enum": ["veg", "jain"], "type": "string"},
+        },
+    }

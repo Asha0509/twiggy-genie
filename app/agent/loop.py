@@ -29,6 +29,25 @@ NOT_CONFIRMED = json.dumps(
 Event = dict[str, Any]
 
 
+def simple_schema(schema: Any) -> Any:
+    """The tool schema in the plain subset every provider accepts.
+
+    Optional fields arrive as anyOf [X, null]; free model APIs (Gemini's OpenAI layer, small
+    local models) handle a plain X better. Titles and defaults add nothing for the model.
+    """
+    if isinstance(schema, list):
+        return [simple_schema(s) for s in schema]
+    if not isinstance(schema, dict):
+        return schema
+    options = schema.get("anyOf")
+    if options:
+        real = [o for o in options if o.get("type") != "null"]
+        if len(real) == 1:
+            merged = {**real[0], **{k: v for k, v in schema.items() if k not in ("anyOf",)}}
+            return simple_schema(merged)
+    return {k: simple_schema(v) for k, v in schema.items() if k not in ("title", "default")}
+
+
 def gate_state(history: list[dict[str, Any]]) -> bool:
     """Whether a preview or second confirmation request is waiting for the user's answer."""
     pending = False

@@ -49,7 +49,9 @@ class LLM:
                         started = True
                         yield delta.content
                     for tc in delta.tool_calls or []:
-                        call = calls.setdefault(tc.index, ToolCall("", "", ""))
+                        # Some providers omit the index when each call arrives whole.
+                        index = tc.index if tc.index is not None else len(calls)
+                        call = calls.setdefault(index, ToolCall("", "", ""))
                         call.id = tc.id or call.id
                         if tc.function:
                             call.name += tc.function.name or ""
