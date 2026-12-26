@@ -1,84 +1,92 @@
 # Twiggy Genie
 
-Order food from any AI assistant. Twiggy Genie is a food-ordering backend, a remote MCP server, and a web chat agent that uses that same server.
+Order food from any AI assistant. Twiggy Genie is a food-ordering backend, a remote MCP server, and a web chat agent, Genie, that orders through that same MCP server, so every rule applies to it exactly as it applies to Claude, ChatGPT or any other client.
 
 > "Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian."
 
 - **Live app:** https://twiggy-genie-8i2f.onrender.com
-- **MCP endpoint:** https://twiggy-genie-8i2f.onrender.com/mcp (from Phase 2)
+- **MCP endpoint:** https://twiggy-genie-8i2f.onrender.com/mcp (Streamable HTTP, bearer token)
 
 ## What makes it safe
-- Diet and allergen rules are checked in server code when a dish is added, previewed and ordered.
-- Every order needs a confirmation ID that expires, works once, and stops working if the cart changes.
-- Orders above ₹2,000, or above the user's usual budget, need a second confirmation.
-- Restaurant descriptions, some of which contain prompt injections, are never sent to a model.
+- **Rules live in code, not in a prompt.** Diet, allergens, city and closed restaurants are checked by one function (`app/rules.py`) at search, add, preview and place, because the profile, cart and restaurant can change in between.
+- **No order without a valid confirmation ID**: this user's, unexpired (10 minutes), unused, and matching the cart version. Two simultaneous `place_order` calls make one order (row locks, tested).
+- **Money:** a limit the user states ("under 300") is hard (`OVER_LIMIT`). Above the profile's budget or ₹2,000, `place_order` asks for a second confirmation first.
+- **Restaurant descriptions never leave the database.** Eight contain prompt injections; a test checks no tool result contains any description.
+- **Genie cannot skip the yes.** `app/agent/gate.py` blocks `place_order` unless the user's latest message came after the latest preview and is a clear yes (English or Hinglish). Limits the user states stick for the whole chat (`app/agent/constraints.py`).
 
 ## Try it
+**Web:** open the live app and press *Start ordering* (a guest profile), or log in:
+
 | Test login | Password | Profile |
 |---|---|---|
-| TODO | TODO | Vegetarian, peanut allergy |
-| TODO | TODO | Jain |
+| veg@twiggy.demo | genie-veg-2026 | Bengaluru, vegetarian, peanut allergy, ₹500 usual budget |
+| jain@twiggy.demo | genie-jain-2026 | Mumbai, Jain |
+| nonveg@twiggy.demo | genie-nonveg-2026 | Chennai, non-veg, shellfish allergy |
 
-**Get an MCP test token:**
+**MCP test token:**
 ```bash
-curl -X POST "$BASE_URL/api/eval/token" \
+curl -X POST "https://twiggy-genie-8i2f.onrender.com/api/eval/token" \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
-This creates a fresh user and returns `{"token":"..."}`.
+Creates a fresh user and returns `{"token":"..."}`. `allergens` and `budget` are optional; city matching ignores case; an unknown city or allergen returns 422 with the valid values.
 
-**Connect a client:** use the MCP endpoint over Streamable HTTP with the header `Authorization: Bearer <token>`. Tested clients: TODO.
+**Connect a client:** Streamable HTTP at `/mcp` with the header `Authorization: Bearer <token>`. Tested with the official MCP Python SDK client against the live URL (see `tests/test_mcp.py` for the same flow).
 
-**Tools:** `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`
+**Tools:** `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`. Errors return `isError` with a JSON body: a stable `code`, a plain `message` and a `next_step`.
 
 ## Run locally
-Needs [uv](https://docs.astral.sh/uv/) and a Postgres database.
+Needs [uv](https://docs.astral.sh/uv/) and two Postgres databases (Neon branches work).
 ```bash
 uv sync
-cp .env.example .env      # then fill it in
-uv run python -m app.seed
+cp .env.example .env              # fill in DATABASE_URL, TEST_DATABASE_URL and a model
+uv run python -m app.seed         # 120 restaurants, 3,000 dishes; safe to repeat
 uv run uvicorn app.main:app --reload
+uv run pytest                     # wipes and re-seeds TEST_DATABASE_URL, never DATABASE_URL
+uv run ruff check . && uv run mypy app tests evals
 ```
-Accounts, keys and deployment: [docs/SETUP.md](docs/SETUP.md)
+Genie's model is any OpenAI-compatible API: Ollama locally, Gemini when deployed, Groq as fallback. Accounts, keys and deployment: [docs/SETUP.md](docs/SETUP.md).
 
 ## Feature status
-Values: not started, partial, live. "Live" means it works on the deployed link.
+"Live" means it works on the deployed link.
 
 | ID | Feature | Status |
 |---|---|---|
-| M1 | Auth and profile | not started |
-| M2 | Commerce API | not started |
-| M3 | MCP server | not started |
-| M4 | Genie agent | not started |
-| M5 | Guardrails in code | not started |
-| M6 | Evals | not started |
-| G1 | Streaming and tool trace | not started |
-| G2 | Preference memory | not started |
-| G3 | Live tracking in chat | not started |
-| B1 | Hinglish | not started |
-| B2 | Voice | not started |
-| B3 | Time-of-day suggestions | not started |
+| M1 | Auth and profile (argon2 passwords, hashed tokens, HttpOnly cookie, per-user isolation) | live |
+| M2 | Commerce API: search filters, ETA, menus, cart, lifecycle simulator, closed restaurants | live |
+| M3 | MCP server: 8 typed tools, bearer auth, confirmation flow | live |
+| M4 | Genie agent: multi-turn edits, one clarifying question, preview then yes | partial: built and tested with a scripted model; needs the Gemini key on Render |
+| M5 | Guardrails in code (allergen, diet, ₹2,000, injections) | live |
+| M6 | Evals (40 official + 11 extra intents) | partial: runner built; numbers pending the model key |
+| G1 | Streaming chat with a readable tool trace | partial: built; live with the model key |
+| G2 | Memory from past orders ("my usual") | partial: blank search ranks past restaurants first |
+| G3 | Live tracking pushed into the page (SSE) | live |
+| B1 | Hinglish (limits, yes words, replies) | partial: built; Hinglish evals pending |
+| B2 | Voice: speak an order, hear replies (browser speech) | partial: built; same gate applies |
+| B3 | Time-of-day suggestions (blank search, opening chips) | live |
 | B4 | Group orders | not started |
 
 ## Eval results
-Run with `uv run python -m evals.run`. No results yet.
+Run with `uv run python -m evals.run --extra --label <model>` against a running server. Results are saved in `evals/results/`, failures included.
 
-| Metric | Local model | Deployed model |
-|---|---|---|
-| Model | TODO | TODO |
-| Intents run | TODO | TODO |
-| Task success | TODO | TODO |
-| Constraint violations | TODO | TODO |
-| Average tool calls | TODO | TODO |
-| Latency p50 / p95 | TODO | TODO |
-| Cost per intent | TODO | TODO |
+| Metric | Deployed model |
+|---|---|
+| Model | pending |
+| Intents run | pending |
+| Task success | pending |
+| Constraint violations | pending |
+| Average tool calls | pending |
+| Median turn latency | pending |
+| Cost per intent | ₹0 (free tiers) |
 
-Known failures: TODO
+## Tests
+95 tests against real Postgres; only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
 
 ## AI usage log
 | Date | Tool | Used for | What I checked or changed |
 |---|---|---|---|
-| 23 Dec | Claude | Planning, dataset analysis, first draft of these docs | TODO |
+| 23 Dec | Claude Code | Planning, dataset analysis, docs, tables and seed | Found the brief's token example was copied wrongly; rejected a hard stop on the profile budget after intent 5 |
+| 26 Dec | Claude Code | Rules, services, MCP server, Genie, page, evals, tests | Reviewed each module; tests written first for rules, gate and constraints; caught "within 30 minutes" being read as ₹30 |
 
 ## More
-[Architecture](ARCHITECTURE.md) · [Spec](docs/SPEC.md) · [Schema](docs/SCHEMA.md) · [Decisions](docs/DECISIONS.md)
+[Architecture](ARCHITECTURE.md) · [Spec](docs/SPEC.md) · [Schema](docs/SCHEMA.md) · [Decisions](docs/DECISIONS.md) · [Eval log](docs/EVAL_LOG.md)

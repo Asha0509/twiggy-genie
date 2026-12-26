@@ -50,3 +50,4 @@ Ordered by value for effort. Each reuses the main flow (see SPEC section 7).
 - A free Render service sleeps after 15 idle minutes and takes about a minute to wake, which could fail a hidden test. An uptime monitor calls `/healthz` every 10 minutes.
 - **`/healthz` must not touch the database.** Neon allows 100 compute hours a month, and constant pings would use them up.
 - Render allows 750 hours a month and January needs 744, so run only one free service in that workspace.
+- The service runs in its own Render account, because the first account's workspace already runs other free services that share the 750 hours.

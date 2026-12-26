@@ -1,55 +1,78 @@
 # Architecture
 
+One FastAPI process serves three things: the REST API used by the web page, the MCP server at `/mcp`, and the page itself. Genie is not special: it is an MCP client of its own server, holding the user's token, so it passes through the same guardrails as any outside assistant.
+
 ```mermaid
 flowchart LR
-  C[Claude Desktop, Cursor, MCP Inspector] -->|bearer token| M
-  T[Contest hidden tests] -->|bearer token| M
-  W[Web page: text and voice] -->|chat, streamed| A[Genie agent]
-  W -->|login, profile, cart| R[REST API]
-  F[Friends with a group link] --> R
-  A -->|user's token| M[MCP server /mcp]
-  A <--> L[LLM: Ollama locally, hosted when deployed]
-  M --> S[Services]
-  R --> S
-  S --> D[rules.py]
-  S --> P[(Postgres)]
+  subgraph Clients
+    C1[Claude / ChatGPT / any MCP client]
+    W[Genie web page<br/>plain JS]
+    H[Hidden tests]
+  end
+  subgraph App[FastAPI on Render]
+    MCP["/mcp<br/>8 tools, bearer auth"]
+    API["/api<br/>REST + SSE"]
+    AG["agent/<br/>loop, gate, constraints"]
+    SV["services/<br/>users, catalog, cart, orders"]
+    RU["rules.py<br/>pure functions"]
+  end
+  LLM[(Gemini / Groq<br/>OpenAI format)]
+  DB[(Neon Postgres)]
+
+  C1 -->|Bearer token| MCP
+  H -->|POST /api/eval/token, then /mcp| MCP
+  W -->|cookie| API
+  API -->|/api/chat| AG
+  AG -->|in-process HTTP, user's token| MCP
+  AG <--> LLM
+  MCP --> SV
+  API --> SV
+  SV --> RU
+  SV --> DB
 ```
 
-One Python process serves all of it from one origin. The modules stay separate.
+## Request paths
+- **Outside assistant:** `POST /api/eval/token` (or a web login token) → `/mcp` with `Authorization: Bearer`. The token verifier hashes the token and looks it up; the tool reads the user from `get_access_token()`, never from an argument.
+- **Genie:** the page posts to `/api/chat`; the route loads the stored chat, opens an MCP client to `/mcp` over an in-process ASGI transport with the user's own token, and streams server-sent events: text, tool notes and the cart. `app/agent/` never imports `app/services/`.
+- **Tracking (G3):** `/api/orders/{id}/events` pushes the order whenever its computed status changes.
 
-## The order flow
-1. `add_to_cart` checks diet, allergens, city and that the restaurant is open.
-2. `preview_order` checks again, freezes the items and total, and returns a confirmation ID.
-3. The user sees the preview and says yes.
-4. `place_order` locks the preview and cart, then checks owner, expiry, unused, cart version and the rules.
-5. If the total is above ₹2,000 or the usual budget, it returns a second ID and waits for another yes.
-6. The order is written and the ID is marked used, in one transaction.
-
-## Two layers around the model
-| Layer | Protects | How |
-|---|---|---|
-| Server: `rules.py`, `services/` | Every client | Database checks no prompt can change |
-| Genie: `constraints.py`, `gate.py` | Our web chat | Code reads limits such as "under 300" from the user's words, and blocks `place_order` until the user says yes after the latest preview |
+## Where each rule lives
+| Rule | Code |
+|---|---|
+| Diet, allergens, city, closed | `rules.dish_block`, called by `catalog.block_for` at search, menu, add, preview, place |
+| A request only tightens | `rules.stricter_diet`, allergen union in `block_for` |
+| Confirmation ID | `orders._place`: user, unused, unexpired, cart version, under row locks |
+| Second confirmation | `rules.needs_second_confirmation`; `place_order` returns a new ID, no order |
+| Stated money limit | `preview_order(max_total)` → `OVER_LIMIT`; Genie adds it from the user's words (`constraints.py`) |
+| No order without a yes (Genie) | `gate.py` |
+| Descriptions never sent | not in any schema; tested over MCP |
+| Order status | `rules.order_status`: computed from `placed_at`, ETA, clock and `ORDER_SPEED`; never stored |
 
 ## Data model
-See [docs/SCHEMA.md](docs/SCHEMA.md).
+See [docs/SCHEMA.md](docs/SCHEMA.md) for every column.
+
+```mermaid
+erDiagram
+  users ||--o{ tokens : has
+  users ||--o{ carts : owns
+  users ||--o{ orders : places
+  users ||--o{ messages : has
+  restaurants ||--o{ dishes : serves
+  carts ||--o{ cart_items : contains
+  carts ||--o{ previews : previewed_as
+  previews ||--o| orders : becomes
+```
+Key invariants: one active cart per user (partial unique index); every cart change raises `version`; one order per preview (unique `orders.preview_id`); orders keep a frozen copy of their items.
 
 ## Trade-offs
-| Choice | Gain | Cost |
+| Choice | Why | Cost |
 |---|---|---|
-| Genie calls our own `/mcp` over HTTP | Web chat and outside clients share one tested path | Slightly slower |
-| Stateless MCP, state in Postgres | Survives restarts | A DB read per request |
-| Order status computed from time | No background timer to lose on restart | Fixed schedule |
-| Tokens stored as hashes | Revocable, safe if the DB leaks | A DB lookup per request |
-| Tables created at seed time, no migration tool | Less to maintain in a 5-day project | A schema change means resetting data |
-| Descriptions never returned | Removes every injection in the dataset | None: they only repeat cuisine and city |
-
-Choices with a fuller comparison are in [docs/DECISIONS.md](docs/DECISIONS.md).
-
-## Known limits
-- The server requires a preview, but cannot prove a human said yes inside someone else's client. Genie can, through its gate.
-- `POST /api/eval/token` is open because the contest needs it. It only creates new, isolated users and is rate limited.
-- Hosted free models have daily limits. When both providers are exhausted, Genie says so; the MCP server keeps working because it uses no LLM.
-
-## What I would do next
-TODO after the build.
+| Guardrails in services, checked three times | The profile, cart and restaurant can change between add, preview and place | A few extra queries per order |
+| Genie through `/mcp`, not direct calls | One set of rules; the walkthrough can show Genie is just a client | An extra in-process HTTP hop per tool call |
+| Stateless MCP transport, JSON responses | A free instance sleeps and restarts; no session to lose | No server-to-client notifications over MCP |
+| Hard stated limit, soft profile budget | Sample intent 5 has a ₹400 budget but expects a second confirmation above ₹2,000, not a refusal | One more step for large orders |
+| `is_open` decides, not `open_hours` | The dataset README names only `is_open`; tests may run at any hour | A restaurant "open" at 3 AM |
+| Status computed, not stored | No background worker on a free host; always consistent | Polled every 3 s for the live tracker |
+| Plain JS page, no framework | One chat, one bill, one tracker; no build step | DOM updates by hand |
+| In-memory rate limits | One free instance | Reset on restart |
+| Scripted model in tests | Tests must be fast, free and repeatable | Real-model behaviour is measured by evals instead |
