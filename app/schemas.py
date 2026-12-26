@@ -21,6 +21,8 @@ City = Annotated[str, AfterValidator(_city)]
 # Accepts common names ("peanuts", "milk") and stores the dataset's names.
 Allergens = Annotated[list[str], AfterValidator(rules.normalize_allergens)]
 Budget = Annotated[int, Field(ge=1, le=100_000)]
+Quantity = Annotated[int, Field(ge=0, le=50, description="Final quantity; 0 removes the dish")]
+MaxTotal = Annotated[int, Field(ge=1, description="Hard limit in rupees the user stated")]
 
 
 # Users

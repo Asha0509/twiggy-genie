@@ -24,7 +24,7 @@ def active_cart(db: Session, user: User) -> Cart:
 
 def lines(db: Session, cart: Cart) -> list[tuple[CartItem, Dish]]:
     stmt = select(CartItem, Dish).join(Dish).where(CartItem.cart_id == cart.id).order_by(Dish.id)
-    return [(item, dish) for item, dish in db.execute(stmt).tuples()]
+    return [(item, dish) for item, dish in db.execute(stmt)]
 
 
 def to_out(db: Session, user: User, cart: Cart | None) -> schemas.CartOut:
