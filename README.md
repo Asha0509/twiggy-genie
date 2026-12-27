@@ -94,6 +94,7 @@ How these were counted: the full run of 51 (`2026-12-27T1130-qwen4-nvidia.json`)
 |---|---|---|---|
 | 23 Dec | Claude Code | Planning, dataset analysis, docs, tables and seed | Found the brief's token example was copied wrongly; rejected a hard stop on the profile budget after intent 5 |
 | 26 Dec | Claude Code | Rules, services, MCP server, Genie, page, evals, tests | Reviewed each module; tests written first for rules, gate and constraints; caught "within 30 minutes" being read as ₹30 |
+| 27 Dec | Claude Code | Free open-weight models (Groq, then NVIDIA), eval runs on the live link, order history, profile, menu cards, rate limits, hidden-test simulation | Read every eval failure and logged it in EVAL_LOG; moved "make it two on an empty cart" from the prompt into code; found and fixed a rate-limit bypass (faked X-Forwarded-For) and a 422 on "Bangalore"; kept the eval scorer strict instead of loosening it |
 
 ## More
 [Architecture](ARCHITECTURE.md) · [Spec](docs/SPEC.md) · [Schema](docs/SCHEMA.md) · [Decisions](docs/DECISIONS.md) · [Eval log](docs/EVAL_LOG.md)
