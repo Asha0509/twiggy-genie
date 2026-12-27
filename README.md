@@ -150,7 +150,7 @@ One clean run of all 51 intents, start to finish, no reruns (`evals/results/2026
 **Run to run:** the same model scored 48/51 and 42/51 in earlier full runs on the same day; the gap is free-tier throttling (slow turns, fallbacks to a second model) and the model choosing differently between asking and acting. Latency is high for the same reason: Genie falls back across four free models, and at peak can answer "model is busy". Every run is in `evals/results/`; each failure, its cause and what changed is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
 ## Tests
-117 tests against real Postgres (also run by GitHub Actions on every push); only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
+118 tests against real Postgres (also run by GitHub Actions on every push); only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
 
 ## AI usage log
 | Date | Tool | Used for | What I checked or changed |
