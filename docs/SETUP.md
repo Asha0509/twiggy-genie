@@ -44,7 +44,7 @@ Use a Render account with no other free web services: free services in one works
 | `DATABASE_URL` | Neon `production` connection string (asked by the Blueprint) |
 | `PUBLIC_BASE_URL` | Your Render address |
 | `LLM_BASE_URL` | `https://integrate.api.nvidia.com/v1` |
-| `LLM_MODEL` | `qwen/qwen4-35b-a3b` |
+| `LLM_MODEL` | `qwen/qwen4-35b-a3b,nvidia/nemotron-3.5-lightning-30b-a3b` |
 | `LLM_API_KEY` | NVIDIA key |
 | `LLM_FALLBACK_BASE_URL` | `https://api.groq.com/openai/v1` |
 | `LLM_FALLBACK_MODEL` | `qwen/qwen3.8-27b,openai/gpt-oss-20b` |

@@ -38,12 +38,13 @@ class LLM:
             # No retries: on a free tier a 429 lasts a minute, so the next model is faster.
             return AsyncOpenAI(base_url=url, api_key=key, timeout=60, max_retries=0)
 
-        self.models = [(client(settings.llm_base_url, settings.llm_api_key), settings.llm_model)]
+        # Comma-separated lists: free tiers limit each model separately, so each is a fallback.
+        main = client(settings.llm_base_url, settings.llm_api_key)
+        self.models = [(main, m.strip()) for m in settings.llm_model.split(",") if m.strip()]
         if settings.llm_fallback_base_url:
             # The fallback is often another model on the same provider, so it can reuse the key.
             key = settings.llm_fallback_api_key or settings.llm_api_key
             fallback = client(settings.llm_fallback_base_url, key)
-            # A comma-separated list: each model has its own free quota, tried in order.
             for model in settings.llm_fallback_model.split(","):
                 if model.strip():
                     self.models.append((fallback, model.strip()))

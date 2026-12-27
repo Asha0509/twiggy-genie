@@ -117,8 +117,9 @@ def test_fallback_models_are_a_list(monkeypatch: pytest.MonkeyPatch) -> None:
     from app.config import settings
 
     monkeypatch.setattr(settings, "llm_fallback_base_url", "http://fallback/v1")
+    monkeypatch.setattr(settings, "llm_model", "main-a,main-b")
     monkeypatch.setattr(settings, "llm_fallback_model", "model-a, model-b,")
-    assert [model for _, model in LLM().models][1:] == ["model-a", "model-b"]
+    assert [model for _, model in LLM().models] == ["main-a", "main-b", "model-a", "model-b"]
 
 
 def test_rate_limit_is_found_inside_exception_groups() -> None:
