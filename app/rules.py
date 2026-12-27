@@ -60,8 +60,19 @@ STATUSES = (  # name, share of the ETA at which it starts
 CANCELLABLE = {"PLACED", "ACCEPTED"}
 
 
+# Old and common names people (and tests) still use for the dataset's six cities.
+CITY_ALIASES = {
+    "bangalore": "Bengaluru",
+    "bombay": "Mumbai",
+    "madras": "Chennai",
+    "new delhi": "Delhi",
+}
+
+
 def match_city(city: str) -> str | None:
-    return next((c for c in CITY_CENTRES if c.lower() == city.strip().lower()), None)
+    key = city.strip().lower()
+    key = CITY_ALIASES.get(key, key).lower()
+    return next((c for c in CITY_CENTRES if c.lower() == key), None)
 
 
 def normalize_allergens(names: list[str]) -> list[str]:

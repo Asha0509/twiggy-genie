@@ -112,3 +112,6 @@ def test_order_status_over_time() -> None:
 def test_match_city_ignores_case() -> None:
     assert rules.match_city(" pune ") == "Pune"
     assert rules.match_city("Kolkata") is None
+    assert rules.match_city("bangalore") == "Bengaluru"
+    assert rules.match_city("Bombay") == "Mumbai"
+    assert rules.match_city("New Delhi") == "Delhi"
