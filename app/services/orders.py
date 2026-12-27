@@ -238,10 +238,7 @@ def track(db: Session, user: User, order_id: str | None = None) -> schemas.Order
 
 def history(db: Session, user: User, limit: int = 20) -> list[schemas.OrderOut]:
     stmt = (
-        select(Order)
-        .where(Order.user_id == user.id)
-        .order_by(Order.placed_at.desc())
-        .limit(limit)
+        select(Order).where(Order.user_id == user.id).order_by(Order.placed_at.desc()).limit(limit)
     )
     return [_order_out(db, order) for order in db.scalars(stmt)]
 

@@ -85,7 +85,7 @@ Run with `uv run python -m evals.run --extra --label <model>` against a running 
 | Cost per intent | ₹0 (free tiers) |
 
 ## Tests
-97 tests against real Postgres; only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
+103 tests against real Postgres (also run by GitHub Actions on every push); only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
 
 ## AI usage log
 | Date | Tool | Used for | What I checked or changed |

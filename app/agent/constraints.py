@@ -17,6 +17,10 @@ _LIMIT = re.compile(
     r"|(?:rs\.?|₹)?\s*(\d{2,6})\s*(?:rs|rupees?)?\s*(?:se kam|ke andar|tak|or less|max)",
     re.IGNORECASE,
 )
+# A delivery-time limit: "in 30 minutes", "within 45 mins", "20 minute ke andar", "aadhe ghante".
+_TIME = re.compile(
+    r"(\d{1,3})\s*(?:min|mins|minute|minutes)\b|(half an hour|aadh[ae] ghant[ae])", re.I
+)
 _DIETS = [  # strictest first; the first match wins
     ("jain", re.compile(r"\bjain\b", re.I)),
     ("veg", re.compile(r"\b(?:i am |i'm )?(?:pure )?(?:veg|vegetarian|shakahari)\b", re.I)),
@@ -35,6 +39,7 @@ _FREE = re.compile(r"\b([a-z]+)[- ]free\b", re.I)
 @dataclass
 class Constraints:
     max_total: int | None = None
+    max_eta: int | None = None
     diet: str | None = None
     allergens: list[str] = field(default_factory=list)
 
@@ -43,6 +48,9 @@ class Constraints:
         found = [int(a or b) for a, b in _LIMIT.findall(text)]
         if found:
             self.max_total = found[-1]
+        times = [int(n) if n else 30 for n, _half in _TIME.findall(text)]
+        if times:
+            self.max_eta = times[-1]  # a newer time replaces an older one, like money
         if not _NOT_VEG.search(text):
             for diet, pattern in _DIETS:
                 if pattern.search(text):
@@ -62,6 +70,9 @@ class Constraints:
             if self.max_total is not None:
                 current = args.get("max_price")
                 args["max_price"] = min(current, self.max_total) if current else self.max_total
+            if self.max_eta is not None:
+                current = args.get("max_eta_minutes")
+                args["max_eta_minutes"] = min(current, self.max_eta) if current else self.max_eta
             if self.diet in ("veg", "jain"):
                 args["veg_only"] = True
         if tool == "preview_order":
@@ -80,6 +91,8 @@ class Constraints:
         parts = []
         if self.max_total is not None:
             parts.append(f"total at most ₹{self.max_total}")
+        if self.max_eta is not None:
+            parts.append(f"arrives within {self.max_eta} min")
         if self.diet:
             parts.append(f"diet {self.diet}")
         if self.allergens:

@@ -48,6 +48,23 @@ def test_money_limits(texts: list[str], max_total: int | None) -> None:
     assert c.max_total == max_total
 
 
+@pytest.mark.parametrize(
+    ("texts", "max_eta"),
+    [
+        (["spicy under 300 that arrives in 30 minutes"], 30),
+        (["within 45 mins please"], 45),
+        (["aadhe ghante mein", "20 minute ke andar"], 20),
+        (["under 300"], None),
+        (["need it in 30 min", "ok, 50 minutes is fine"], 50),
+    ],
+)
+def test_time_limits(texts: list[str], max_eta: int | None) -> None:
+    c = Constraints()
+    for t in texts:
+        c.update(t)
+    assert c.max_eta == max_eta
+
+
 def test_diet_and_allergens_only_tighten() -> None:
     c = Constraints()
     c.update("I am vegetarian, no peanuts")
@@ -69,6 +86,8 @@ def test_apply_adds_limits_whatever_the_model_passed() -> None:
         "exclude_allergens": ["dairy"],
     }
     assert c.apply("view_cart", {}) == {}
+    c.update("arrives in 30 minutes")
+    assert c.apply("search_restaurants", {"max_eta_minutes": 60})["max_eta_minutes"] == 30
 
 
 def test_simple_schema_flattens_optional_fields() -> None:
