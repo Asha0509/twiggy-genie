@@ -55,6 +55,12 @@ flowchart LR
 ```
 Outside assistants follow the same path through tools: search, add, preview, then place with the confirmation ID once the user says yes. Rules can block any step (a peanut dish never reaches the bill); the yes is the only way past the preview.
 
+| 1. Genie searches with the stated limits and shows a preview | 2. After "yes": placed, with live tracking |
+|---|---|
+| <img src="docs/img/preview.jpg" alt="Genie preview with tool notes and the bill" width="420"> | <img src="docs/img/placed.jpg" alt="Order placed with live tracking" width="420"> |
+
+*Real screenshots from the live site with the real model (veg guest with a peanut allergy, the brief's own example request).*
+
 ## Architecture
 ```mermaid
 flowchart LR
