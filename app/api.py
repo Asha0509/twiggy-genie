@@ -12,6 +12,7 @@ from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Query, Re
 from fastapi.responses import StreamingResponse
 from mcp import Client
 from mcp.client.streamable_http import streamable_http_client
+from openai import RateLimitError
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -233,6 +234,13 @@ _llm: LLM | None = None
 log = logging.getLogger(__name__)
 
 
+def _rate_limited(exc: BaseException) -> bool:
+    """True if every model hit its quota; the MCP client wraps errors in exception groups."""
+    if isinstance(exc, RateLimitError):
+        return True
+    return isinstance(exc, BaseExceptionGroup) and any(_rate_limited(e) for e in exc.exceptions)
+
+
 def _sse(event: dict[str, Any]) -> str:
     return f"data: {json.dumps(event, default=str)}\n\n"
 
@@ -273,9 +281,14 @@ def chat_turn(
                 async for event in loop.run_turn(llm, c, profile, history, data.message, new):
                     yield _sse(event)
                 yield _sse(await loop.cart_event(c))
-        except Exception:
+        except Exception as exc:
             log.exception("chat turn failed")
-            sorry = "Sorry, something went wrong on my side. Please try again."
+            sorry = (
+                "Genie's free AI model is busy right now. Your bill is saved; "
+                "please try again in a minute."
+                if _rate_limited(exc)
+                else "Sorry, something went wrong on my side. Please try again."
+            )
             new.append({"role": "assistant", "content": sorry})
             yield _sse({"type": "text", "text": sorry})
         finally:

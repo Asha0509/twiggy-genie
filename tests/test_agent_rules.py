@@ -119,3 +119,15 @@ def test_fallback_models_are_a_list(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "llm_fallback_base_url", "http://fallback/v1")
     monkeypatch.setattr(settings, "llm_fallback_model", "model-a, model-b,")
     assert [model for _, model in LLM().models][1:] == ["model-a", "model-b"]
+
+
+def test_rate_limit_is_found_inside_exception_groups() -> None:
+    import httpx2
+    from openai import RateLimitError
+
+    from app.api import _rate_limited
+
+    response = httpx2.Response(429, request=httpx2.Request("POST", "http://model"))
+    limited = RateLimitError("busy", response=response, body=None)
+    assert _rate_limited(ExceptionGroup("mcp", [ExceptionGroup("task", [limited])]))
+    assert not _rate_limited(ValueError("other"))
