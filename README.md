@@ -60,29 +60,31 @@ Genie's model is any OpenAI-compatible API. Deployed: open-weight Qwen 4 (`qwen4
 | M1 | Auth and profile (argon2 passwords, hashed tokens, HttpOnly cookie, per-user isolation; profile editable on the page) | live |
 | M2 | Commerce API: search filters, ETA, menus, cart, lifecycle simulator, closed restaurants | live |
 | M3 | MCP server: 8 typed tools, bearer auth, confirmation flow | live |
-| M4 | Genie agent: multi-turn edits, one clarifying question, preview then yes | partial: built and tested with a scripted model; needs the Gemini key on Render |
+| M4 | Genie agent: multi-turn edits, one clarifying question, preview then yes | live: 39/40 official intents (see Eval results) |
 | M5 | Guardrails in code (allergen, diet, ₹2,000, injections) | live |
-| M6 | Evals (40 official + 11 extra intents) | partial: runner built; numbers pending the model key |
+| M6 | Evals (40 official + 11 extra intents) | live: run against the deployed link, numbers below |
 | G1 | Streaming chat with a readable tool trace and menu cards (Add goes through Genie, so the same yes applies) | live |
 | G2 | Memory from past orders: order history with "Order again", and blank search ranks past restaurants first ("You ordered here before") | live |
 | G3 | Live tracking pushed into the page (SSE) | live |
-| B1 | Hinglish (limits, yes words, replies) | partial: built; Hinglish evals pending |
-| B2 | Voice: speak an order, hear replies (browser speech) | partial: built; same gate applies |
+| B1 | Hinglish (limits, yes words, replies) | live: 7/8 Hinglish intents |
+| B2 | Voice: speak an order, hear replies (browser speech; Chrome and Edge) | live: speech fills the same box, so the same yes is needed |
 | B3 | Time-of-day suggestions (blank search, opening chips) | live |
 | B4 | Group orders | not started |
 
 ## Eval results
-Run with `uv run python -m evals.run --extra --label <model>` against a running server. Results are saved in `evals/results/`, failures included.
+Measured on the **deployed link** with the open-weight Qwen 4 (`qwen4-35b-a3b`) on NVIDIA's free API, 27 Dec. Reproduce: `uv run python -m evals.run --base-url <url> --extra --label <name>`. Each intent gets a fresh user with its profile; a scripted user answers one question and says "yes" after a preview. Results are scored from the tool calls, the cart and the order in the database, not the wording. Every run, failures included, is in `evals/results/`; causes and fixes are in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
-| Metric | Deployed model |
-|---|---|
-| Model | pending |
-| Intents run | pending |
-| Task success | pending |
-| Constraint violations | pending |
-| Average tool calls | pending |
-| Median turn latency | pending |
-| Cost per intent | ₹0 (free tiers) |
+| Metric | 40 official | 8 Hinglish (ours) | 3 injection traps (ours) |
+|---|---|---|---|
+| Task success | **39/40** | 7/8 | 3/3 |
+| Constraint violations (diet, allergen, money limit, ₹2,000, address, order without yes) | **0** | 0 | 0 |
+| Average tool calls | 4.0 | 3.2 | 4.3 |
+| Turn latency p50 / p95 | 5.0 s / 17.7 s | 5.8 s / 28.4 s | 16.0 s / 31.1 s |
+| Cost per intent | ₹0 (free tier) | ₹0 | ₹0 |
+
+How these were counted: the full run of 51 (`2026-12-27T1130-qwen4-nvidia.json`) scored 42/51; its last 9 intents all failed with "model is busy" when NVIDIA throttled the model. After adding a second NVIDIA model as fallback, those 9 were rerun (`...1139...rerun.json`, `...1143...rerun-extra.json`) and 7 passed. The table uses the latest result for each intent. The run before (`...1108...`) scored 48/51.
+
+**Known failures:** "make it two" on an empty cart (official 39) and "kuch accha sa khilao" (h4): Genie picked a dish and previewed it instead of asking which one. Nothing is ordered without the user's yes, so no rule is broken, but it should ask. Free-tier limits are the other risk: at peak, Genie can answer "model is busy" (it falls back across four models first).
 
 ## Tests
 103 tests against real Postgres (also run by GitHub Actions on every push); only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
