@@ -31,7 +31,12 @@ curl -X POST "https://twiggy-genie-8i2f.onrender.com/api/eval/token" \
 ```
 Creates a fresh user and returns `{"token":"..."}`. `allergens` and `budget` are optional; city matching ignores case; an unknown city or allergen returns 422 with the valid values.
 
-**Connect a client:** Streamable HTTP at `/mcp` with the header `Authorization: Bearer <token>`. Tested with the official MCP Python SDK client against the live URL (see `tests/test_mcp.py` for the same flow).
+**Connect a client:** Streamable HTTP at `/mcp` with the header `Authorization: Bearer <token>`. Tested against the live URL with **MCP Inspector** (CLI mode) and the official MCP Python SDK client (`tests/test_mcp.py`):
+```bash
+npx @modelcontextprotocol/inspector --cli --transport http \
+  --server-url https://twiggy-genie-8i2f.onrender.com/mcp \
+  --header "Authorization: Bearer <token>" --method tools/list
+```
 
 **Tools:** `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`. Errors return `isError` with a JSON body: a stable `code`, a plain `message` and a `next_step`.
 
