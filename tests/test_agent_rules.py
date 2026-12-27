@@ -110,3 +110,12 @@ def test_simple_schema_flattens_optional_fields() -> None:
             "diet": {"enum": ["veg", "jain"], "type": "string"},
         },
     }
+
+
+def test_fallback_models_are_a_list(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.agent.llm import LLM
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "llm_fallback_base_url", "http://fallback/v1")
+    monkeypatch.setattr(settings, "llm_fallback_model", "model-a, model-b,")
+    assert [model for _, model in LLM().models][1:] == ["model-a", "model-b"]

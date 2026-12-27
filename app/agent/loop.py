@@ -60,7 +60,7 @@ def gate_state(history: list[dict[str, Any]]) -> bool:
     return pending
 
 
-def _for_model(history: list[dict[str, Any]], keep: int = 40) -> list[dict[str, Any]]:
+def _for_model(history: list[dict[str, Any]], keep: int = 24) -> list[dict[str, Any]]:
     """Recent messages without our own bookkeeping, cut at a user message so tool calls pair up."""
     recent = history[-keep:]
     while recent and recent[0].get("role") != "user":
