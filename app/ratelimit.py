@@ -10,11 +10,18 @@ from fastapi import HTTPException, Request
 _hits: dict[tuple[str, str], deque[float]] = defaultdict(deque)
 
 
+def client_ip(request: Request) -> str:
+    """The caller's address. Render sits behind Cloudflare, which sets these headers itself;
+    Render only appends to X-Forwarded-For, so its first entry can be faked by the caller."""
+    for header in ("cf-connecting-ip", "true-client-ip"):
+        if value := request.headers.get(header):
+            return value.strip()
+    return request.client.host if request.client else "?"
+
+
 def limit(name: str, per_minute: int) -> Callable[[Request], None]:
     def check(request: Request) -> None:
-        # Render's proxy puts the caller's address first in X-Forwarded-For.
-        forwarded = request.headers.get("x-forwarded-for", "")
-        ip = forwarded.split(",")[0].strip() or (request.client.host if request.client else "?")
+        ip = client_ip(request)
         hits = _hits[(name, ip)]
         now = time.monotonic()
         while hits and hits[0] < now - 60:

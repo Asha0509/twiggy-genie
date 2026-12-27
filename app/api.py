@@ -74,7 +74,7 @@ def options() -> dict[str, list[str]]:
     return {"cities": list(rules.CITY_CENTRES), "allergens": list(rules.ALLERGENS)}
 
 
-@router.post("/eval/token", dependencies=[Depends(limit("users", 60))])
+@router.post("/eval/token", dependencies=[Depends(limit("users", 120))])
 def eval_token(data: schemas.EvalTokenIn, db: Db) -> schemas.TokenOut:
     return schemas.TokenOut(token=users.create_eval_user(db, data))
 
