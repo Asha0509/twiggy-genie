@@ -10,9 +10,9 @@ from openai import APIError, AsyncOpenAI
 
 from app.config import settings
 
-# Free tiers allow about one request a second per model (Mistral's limit), and a turn makes
+# Free tiers allow about 40 requests a minute per model (NVIDIA), and a turn makes
 # several steps back to back. ponytail: one gap per model per process; fine for one instance.
-MIN_GAP = 1.1
+MIN_GAP = 1.6
 
 
 @dataclass
