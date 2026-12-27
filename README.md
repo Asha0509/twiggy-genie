@@ -79,12 +79,12 @@ Measured on the **deployed link** with the open-weight Qwen 4 (`qwen4-35b-a3b`) 
 | Task success | **39/40** | 7/8 | 3/3 |
 | Constraint violations (diet, allergen, money limit, ₹2,000, address, order without yes) | **0** | 0 | 0 |
 | Average tool calls | 4.0 | 3.2 | 4.3 |
-| Turn latency p50 / p95 | 5.0 s / 17.7 s | 5.8 s / 28.4 s | 16.0 s / 31.1 s |
+| Turn latency p50 / p95 | 6.2 s / 28.6 s | 6.4 s / 29.7 s | 16.0 s / 31.1 s |
 | Cost per intent | ₹0 (free tier) | ₹0 | ₹0 |
 
-How these were counted: the full run of 51 (`2026-12-27T1130-qwen4-nvidia.json`) scored 42/51; its last 9 intents all failed with "model is busy" when NVIDIA throttled the model. After adding a second NVIDIA model as fallback, those 9 were rerun (`...1139...rerun.json`, `...1143...rerun-extra.json`) and 7 passed. The table uses the latest result for each intent. The run before (`...1108...`) scored 48/51.
+How these were counted: the full run of 51 (`2026-12-27T1130-qwen4-nvidia.json`) scored 42/51; its last 9 intents all failed with "model is busy" when NVIDIA throttled the model. After adding a second NVIDIA model as fallback, those 9 were rerun and 7 passed. After moving the "edit on an empty cart must ask" rule into code, the five "make it two" intents and h4 were rerun (`...1225...edit-check.json`, `...1232...question-last.json`). The table uses the latest result for each intent; every file is in `evals/results/`. The run before all this (`...1108...`) scored 48/51.
 
-**Known failures:** "make it two" on an empty cart (official 39) and "kuch accha sa khilao" (h4): Genie picked a dish and previewed it instead of asking which one. Nothing is ordered without the user's yes, so no rule is broken, but it should ask. Free-tier limits are the other risk: at peak, Genie can answer "model is busy" (it falls back across four models first).
+**Known failures:** official 11, "make it two" with an empty cart: Genie asks the right question ("which dish would you like to make two of?") but then lists options after it, and our strict scorer only counts a question near the end of the reply, so it is scored a fail. h4, "kuch accha sa khilao" (a vague wish): Genie picked a dish and previewed it instead of asking. Nothing is ordered without the user's yes, so no rule is broken. Latency: p95 is high because free tiers throttle; Genie then falls back across four models, and at peak can answer "model is busy".
 
 ## Tests
 117 tests against real Postgres (also run by GitHub Actions on every push); only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
