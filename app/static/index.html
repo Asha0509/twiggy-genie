@@ -80,6 +80,7 @@
     <header class="bar">
       <p class="brand">twiggy<span>genie</span></p>
       <p class="who" id="who"></p>
+      <button class="ghost" id="edit-profile">Profile</button>
       <button class="ghost" id="new-chat" title="Start a new chat">New chat</button>
       <button class="ghost" id="logout">Log out</button>
     </header>
@@ -126,5 +127,29 @@
       <label class="speak"><input type="checkbox" id="speak"> Read replies aloud</label>
     </aside>
   </div>
+
+  <dialog id="profile-dialog" class="sheet" aria-labelledby="profile-title">
+    <form id="profile" method="dialog">
+      <h2 id="profile-title">Your profile</h2>
+      <p class="hint">Genie and every MCP client read these on each order. A chat message can only tighten them.</p>
+      <label>Delivery address <input name="address" required maxlength="300"></label>
+      <div class="row">
+        <label>City <select name="city" required></select></label>
+        <label>Diet
+          <select name="diet">
+            <option value="veg">Veg</option><option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="allergens"><legend>Allergic to</legend></fieldset>
+      <label>Usual budget, ₹ <input name="budget" type="number" min="1" placeholder="none"></label>
+      <p class="error" id="profile-error" role="alert"></p>
+      <div class="actions">
+        <button class="ghost" type="button" id="profile-cancel">Cancel</button>
+        <button class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

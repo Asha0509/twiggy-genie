@@ -53,10 +53,9 @@ const foodMark = (vegType) => el("span", { className: `mark-food ${vegType || "v
 
 // ---------- Signed out ----------
 
-async function showWelcome() {
-  $("#boot").hidden = true;
-  $("#app").hidden = true;
-  $("#welcome").hidden = false;
+async function fillOptions() {
+  if (fillOptions.done) return;
+  fillOptions.done = true;
   const { cities, allergens } = await api("/api/options");
   for (const select of document.querySelectorAll("select[name=city]")) {
     select.replaceChildren(...cities.map((c) => el("option", { value: c, textContent: c })));
@@ -70,6 +69,13 @@ async function showWelcome() {
       ),
     );
   }
+}
+
+async function showWelcome() {
+  $("#boot").hidden = true;
+  $("#app").hidden = true;
+  $("#welcome").hidden = false;
+  await fillOptions();
 }
 
 for (const tab of document.querySelectorAll("[data-tab]")) {
@@ -115,9 +121,7 @@ async function start() {
   $("#boot").hidden = true;
   $("#welcome").hidden = true;
   $("#app").hidden = false;
-  const limits = [profile.city, profile.diet, ...profile.allergens.map((a) => "no " + a.replace("_", " "))];
-  if (profile.budget) limits.push("usually ≤ " + rupees(profile.budget));
-  $("#who").textContent = limits.join(" · ");
+  showWho();
 
   chatId = localStorage.getItem("tg-chat") || newChatId();
   const history = await api(`/api/chat/${chatId}`).catch(() => []);
@@ -135,6 +139,12 @@ async function start() {
     /* no orders yet */
   }
   $("#text").focus();
+}
+
+function showWho() {
+  const limits = [profile.city, profile.diet, ...profile.allergens.map((a) => "no " + a.replace("_", " "))];
+  if (profile.budget) limits.push("usually ≤ " + rupees(profile.budget));
+  $("#who").textContent = limits.join(" · ");
 }
 
 function newChatId() {
@@ -220,8 +230,50 @@ function addTool(event) {
         (typeof event.result === "string" ? event.result : JSON.stringify(event.result, null, 1)),
     }),
   );
-  $("#log").append(el("li", {}, detail));
-  detail.scrollIntoView({ block: "end" });
+  const item = el("li", {}, detail);
+  if (event.ok && event.name === "search_restaurants" && event.result.restaurants.length) {
+    item.append(dishCards(event.result.restaurants.slice(0, 3)));
+  }
+  $("#log").append(item);
+  item.scrollIntoView({ block: "end" });
+}
+
+// What a search found, as menu cards. "Add" asks Genie, so the same rules and the same yes apply.
+function dishCards(restaurants) {
+  const spice = (n) => el("span", { className: "spice", title: `spice ${n} of 5`, textContent: "●".repeat(n) + "○".repeat(5 - n) });
+  return el(
+    "div",
+    { className: "cards" },
+    ...restaurants.map((r) =>
+      el(
+        "section",
+        { className: "card" },
+        el("header", {}, el("b", { textContent: r.name }), el("span", { textContent: `${r.cuisine} · ★ ${r.rating} · ${r.eta_minutes} min` })),
+        r.why ? el("p", { className: "card-why", textContent: r.why }) : null,
+        el(
+          "ul",
+          {},
+          ...r.dishes.map((d) =>
+            el(
+              "li",
+              {},
+              foodMark(d.veg_type),
+              el("span", { className: "dish" }, d.name, el("small", { textContent: d.allergens.length ? `contains ${d.allergens.join(", ").replaceAll("_", " ")}` : "no listed allergens" })),
+              spice(d.spice_level),
+              el("span", { className: "price", textContent: rupees(d.price) }),
+              el("button", {
+                type: "button",
+                className: "add",
+                textContent: "Add",
+                "aria-label": `Add ${d.name}`,
+                onclick: () => send(`Add one ${d.name} from ${r.name} (${d.id})`),
+              }),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 async function send(text) {
@@ -444,6 +496,29 @@ $("#new-chat").addEventListener("click", () => {
   $("#log").replaceChildren();
   showStarters(true);
   $("#text").focus();
+});
+
+$("#edit-profile").addEventListener("click", async () => {
+  await fillOptions();
+  const form = $("#profile");
+  form.address.value = profile.address;
+  form.city.value = profile.city;
+  form.diet.value = profile.diet;
+  for (const box of form.querySelectorAll("input[name=allergens]")) box.checked = profile.allergens.includes(box.value);
+  form.budget.value = profile.budget ?? "";
+  $("#profile-error").textContent = "";
+  $("#profile-dialog").showModal();
+});
+$("#profile-cancel").addEventListener("click", () => $("#profile-dialog").close());
+$("#profile").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    profile = await api("/api/me", { method: "PATCH", body: JSON.stringify(formData(event.target)) });
+    showWho();
+    $("#profile-dialog").close();
+  } catch (err) {
+    $("#profile-error").textContent = err.message;
+  }
 });
 
 $("#logout").addEventListener("click", async () => {

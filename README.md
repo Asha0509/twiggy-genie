@@ -57,13 +57,13 @@ Genie's model is any OpenAI-compatible API. Deployed: open-weight `gpt-oss-120b`
 
 | ID | Feature | Status |
 |---|---|---|
-| M1 | Auth and profile (argon2 passwords, hashed tokens, HttpOnly cookie, per-user isolation) | live |
+| M1 | Auth and profile (argon2 passwords, hashed tokens, HttpOnly cookie, per-user isolation; profile editable on the page) | live |
 | M2 | Commerce API: search filters, ETA, menus, cart, lifecycle simulator, closed restaurants | live |
 | M3 | MCP server: 8 typed tools, bearer auth, confirmation flow | live |
 | M4 | Genie agent: multi-turn edits, one clarifying question, preview then yes | partial: built and tested with a scripted model; needs the Gemini key on Render |
 | M5 | Guardrails in code (allergen, diet, ₹2,000, injections) | live |
 | M6 | Evals (40 official + 11 extra intents) | partial: runner built; numbers pending the model key |
-| G1 | Streaming chat with a readable tool trace | partial: built; live with the model key |
+| G1 | Streaming chat with a readable tool trace and menu cards (Add goes through Genie, so the same yes applies) | live |
 | G2 | Memory from past orders ("my usual") | partial: blank search ranks past restaurants first |
 | G3 | Live tracking pushed into the page (SSE) | live |
 | B1 | Hinglish (limits, yes words, replies) | partial: built; Hinglish evals pending |

@@ -460,3 +460,31 @@ legend { font-size: 0.85rem; color: var(--ink-2); margin-bottom: 0.4rem; padding
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Menu cards under a search */
+.cards { display: grid; gap: 0.6rem; margin: 0.5rem 0 0.25rem; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.7rem 0.85rem; }
+.card header { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; margin-bottom: 0.35rem; }
+.card header b { font: 500 1.05rem var(--serif); }
+.card header span { color: var(--ink-3); font: 0.75rem var(--mono); }
+.card-why { margin: 0 0 0.35rem; color: var(--chilli); font-size: 0.8rem; }
+.card ul { list-style: none; margin: 0; padding: 0; }
+.card li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 0.6rem; align-items: center; padding: 0.4rem 0; border-top: 1px dashed var(--rule); }
+.card li:first-child { border-top: 0; }
+.card .dish { display: grid; font-size: 0.9rem; }
+.card .dish small { color: var(--ink-3); font-size: 0.72rem; }
+.card .spice { color: var(--chilli); font-size: 0.55rem; letter-spacing: 0.08em; }
+.card .price { font: 600 0.85rem var(--mono); }
+.card .add { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 0.2rem 0.7rem; font: 600 0.75rem var(--sans); cursor: pointer; }
+.card .add:hover { background: var(--ink); color: var(--paper); }
+@media (max-width: 640px) {
+  .card li { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .card .spice { display: none; }
+}
+
+/* Profile sheet */
+dialog.sheet { border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.4rem; width: min(30rem, calc(100vw - 2rem)); background: var(--paper); color: var(--ink); }
+dialog.sheet::backdrop { background: rgb(30 24 18 / 0.35); }
+dialog.sheet h2 { font: 500 1.5rem var(--serif); margin: 0 0 0.3rem; }
+dialog.sheet form { display: grid; gap: 0.8rem; }
+dialog.sheet .actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
