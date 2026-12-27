@@ -23,7 +23,9 @@ class LLM:
 
         self.models = [(client(settings.llm_base_url, settings.llm_api_key), settings.llm_model)]
         if settings.llm_fallback_base_url:
-            fallback = client(settings.llm_fallback_base_url, settings.llm_fallback_api_key)
+            # The fallback is often another model on the same provider, so it can reuse the key.
+            key = settings.llm_fallback_api_key or settings.llm_api_key
+            fallback = client(settings.llm_fallback_base_url, key)
             self.models.append((fallback, settings.llm_fallback_model))
 
     async def step(

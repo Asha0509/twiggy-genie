@@ -51,3 +51,4 @@ Ordered by value for effort. Each reuses the main flow (see SPEC section 7).
 - **`/healthz` must not touch the database.** Neon allows 100 compute hours a month, and constant pings would use them up.
 - Render allows 750 hours a month and January needs 744, so run only one free service in that workspace.
 - The service runs in its own Render account, because the first account's workspace already runs other free services that share the 750 hours.
+- Genie's model is `gpt-oss-120b` (open-weight) on Groq's free tier, with `qwen3.8-27b` on Groq as the fallback; each model has its own daily quota and they share one key. Gemini's free tier was dropped: keys and quotas change often, and its free model was weaker at multi-step tool use. Ollama cannot run on the 512 MB free instance.

@@ -16,7 +16,7 @@ flowchart LR
     SV["services/<br/>users, catalog, cart, orders"]
     RU["rules.py<br/>pure functions"]
   end
-  LLM[(Gemini / Groq<br/>OpenAI format)]
+  LLM[(Groq: gpt-oss-120b,<br/>qwen3.8 fallback)]
   DB[(Neon Postgres)]
 
   C1 -->|Bearer token| MCP
