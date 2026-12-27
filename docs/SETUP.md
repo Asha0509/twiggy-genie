@@ -17,9 +17,8 @@ Tests may wipe the test branch, so the two must differ.
 3. Set `LLM_MODEL` in `.env` to the one you pulled.
 
 ## 3. Hosted model, for the live link
-1. Create a free key at console.mistral.ai on the Experiment plan (phone check, no payment).
-2. Create a free key at console.groq.com (Groq, not xAI's Grok) for the fallbacks.
-3. Save both for step 5, and put them in `.env` too (or use Ollama locally).
+1. Create a free key at console.groq.com (Groq, not xAI's Grok). No payment is needed.
+2. Save it for step 5 and put it in `.env` too (or use Ollama locally). It serves the main and fallback models.
 
 Free tiers may use what you send to improve their products, so test with invented names and addresses.
 
@@ -43,9 +42,9 @@ Use a Render account with no other free web services: free services in one works
 |---|---|
 | `DATABASE_URL` | Neon `production` connection string (asked by the Blueprint) |
 | `PUBLIC_BASE_URL` | Your Render address |
-| `LLM_BASE_URL` | `https://api.mistral.ai/v1` |
-| `LLM_MODEL` | `mistral-small-latest` |
-| `LLM_API_KEY` | Mistral key |
+| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` |
+| `LLM_MODEL` | `openai/gpt-oss-120b` |
+| `LLM_API_KEY` | Groq key |
 | `LLM_FALLBACK_BASE_URL` | `https://api.groq.com/openai/v1` |
 | `LLM_FALLBACK_MODEL` | `qwen/qwen3.8-27b,openai/gpt-oss-20b` |
 | `LLM_FALLBACK_API_KEY` | Groq key |

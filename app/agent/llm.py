@@ -22,6 +22,15 @@ class ToolCall:
     arguments: str  # JSON text, as the model wrote it
 
 
+def _reasoning(model: str) -> dict[str, Any]:
+    """Keep reasoning models short and private: free tiers count their hidden tokens too."""
+    if "qwen" in model:  # otherwise Qwen streams its reasoning into the reply
+        return {"extra_body": {"reasoning_format": "hidden"}}
+    if "gpt-oss" in model:  # ordering food needs little deliberation
+        return {"reasoning_effort": "low"}
+    return {}
+
+
 class LLM:
     def __init__(self) -> None:
         def client(url: str, key: str) -> AsyncOpenAI:
@@ -61,8 +70,7 @@ class LLM:
                     tools=tools,  # type: ignore[arg-type]
                     stream=True,
                     temperature=0.2,
-                    # Qwen otherwise streams its private reasoning into the reply.
-                    extra_body={"reasoning_format": "hidden"} if "qwen" in model else None,
+                    **_reasoning(model),
                 )
                 calls: dict[int, ToolCall] = {}
                 async for chunk in stream:  # type: ignore[union-attr]
