@@ -102,10 +102,12 @@ async def run_turn(
 
     remember({"role": "user", "content": user_text})
     calls_made = 0
+    nudged = False
     while True:
         messages = [
             {"role": "system", "content": system_prompt(profile, constraints.describe())},
             *_for_model(history + new_messages),
+            *([{"role": "system", "content": "Now reply to the user."}] if nudged else []),
         ]
         text = ""
         calls = []
@@ -115,6 +117,10 @@ async def run_turn(
                 yield {"type": "text", "text": piece}
             else:
                 calls = piece
+        if not calls and not text.strip() and not nudged:
+            # Some models end a turn silently after a tool result; ask once for the reply.
+            nudged = True
+            continue
         if not calls:
             remember({"role": "assistant", "content": text})
             return

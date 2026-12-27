@@ -1,0 +1,6958 @@
+{
+ "summary": {
+  "when": "2026-12-27T09:37:05+00:00",
+  "base_url": "https://twiggy-genie-8i2f.onrender.com",
+  "model": "mistral-small",
+  "intents": 51,
+  "task_success": 32,
+  "constraint_violations": 0,
+  "avg_tool_calls": 0.94,
+  "median_turn_seconds": 1.51,
+  "cost_inr": 0
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false,
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.58
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "seconds": 1.58,
+     "reply": "Here are some spicy veg options under \u20b9300, arriving within 30 min, no peanuts:\n\n1. **Mysore Masala Dosa** \u2013 \u20b9272, Sweet Corner 85 (4.6\u2605, 19 min)\n2. **Kadai Paneer** \u2013 \u20b9272, Tadka Cafe 73 (4.6\u2605, 28 min)\n3. **Chole Bhature (Special)** \u2013 \u20b9286, Dosa Junction 97 (3.8\u2605, 24 min)\n\nWhich one would you like? (I'd suggest the Mysore Masala Dosa \u2014 top rated and fastest.)",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "max_eta_minutes": 30,
+        "max_price": 300,
+        "min_spice": 3,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 28,
+          "dishes": [
+           {
+            "id": "D1815",
+            "name": "Kadai Paneer (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 19,
+          "dishes": [
+           {
+            "id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "rating": 3.8,
+          "is_open": true,
+          "eta_minutes": 24,
+          "dishes": [
+           {
+            "id": "D2421",
+            "name": "Chole Bhature (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R025",
+          "name": "Dosa Co 25",
+          "cuisine": "North Indian",
+          "rating": 3.6,
+          "is_open": true,
+          "eta_minutes": 28,
+          "dishes": [
+           {
+            "id": "D0618",
+            "name": "Kadai Paneer (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R109",
+          "name": "Urban Junction 109",
+          "cuisine": "Street Food",
+          "rating": 4.4,
+          "is_open": true,
+          "eta_minutes": 25,
+          "dishes": [
+           {
+            "id": "D2707",
+            "name": "Pani Puri (Regular)",
+            "price": 92,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "previewed": true,
+    "has_result": true
+   },
+   "tool_calls": 4,
+   "turns": 2,
+   "seconds": [
+    3.84,
+    1.88
+   ],
+   "final_cart_total": 0,
+   "ordered": true,
+   "conversation": [
+    {
+     "user": "get me a light jain lunch",
+     "seconds": 3.84,
+     "reply": "**Dosa Point\u202f38**  \n- Quinoa Salad (Special) \u20b9270 \u00d7\u202f1  \n\n**Total:** \u20b9270  \n**ETA:** 38\u202fmin  \n**Address:** Test address, Mumbai  \n\nShall I place it?",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 5,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": null,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R074",
+          "name": "Desi Kitchen 74",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 43,
+          "dishes": [
+           {
+            "id": "D1838",
+            "name": "Rava Upma (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1826",
+            "name": "Rava Upma",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1833",
+            "name": "Idli Sambar (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R002",
+          "name": "Dosa Express 2",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 60,
+          "dishes": [
+           {
+            "id": "D0039",
+            "name": "Rava Upma (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0033",
+            "name": "Rava Upma (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0036",
+            "name": "Idli Sambar (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R098",
+          "name": "Dosa Junction 98",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 58,
+          "dishes": [
+           {
+            "id": "D2449",
+            "name": "Idli Sambar (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2434",
+            "name": "Idli Sambar (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2436",
+            "name": "Idli Sambar (Special)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R038",
+          "name": "Dosa Point 38",
+          "cuisine": "Healthy",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 38,
+          "dishes": [
+           {
+            "id": "D0932",
+            "name": "Quinoa Salad (Special)",
+            "price": 270,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0933",
+            "name": "Millet Khichdi (Combo)",
+            "price": 270,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0935",
+            "name": "Quinoa Salad (Large)",
+            "price": 405,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R110",
+          "name": "Urban Darbar 110",
+          "cuisine": "Healthy",
+          "rating": 3.8,
+          "is_open": true,
+          "eta_minutes": 39,
+          "dishes": [
+           {
+            "id": "D2728",
+            "name": "Sprouts Chaat",
+            "price": 405,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": []
+           },
+           {
+            "id": "D2730",
+            "name": "Millet Khichdi",
+            "price": 338,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D2732",
+            "name": "Quinoa Salad (Combo)",
+            "price": 270,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Mumbai with dishes that fit your profile."
+       }
+      },
+      {
+       "type": "tool",
+       "name": "add_to_cart",
+       "args": {
+        "dish_id": "D0932",
+        "quantity": 1
+       },
+       "ok": true,
+       "result": {
+        "restaurant_id": "R038",
+        "restaurant_name": "Dosa Point 38",
+        "items": [
+         {
+          "dish_id": "D0932",
+          "name": "Quinoa Salad (Special)",
+          "price": 270,
+          "quantity": 1,
+          "veg_type": "veg"
+         }
+        ],
+        "total": 270,
+        "eta_minutes": 38
+       }
+      },
+      {
+       "type": "tool",
+       "name": "preview_order",
+       "args": {
+        "diet": "jain",
+        "exclude_allergens": [],
+        "max_total": null
+       },
+       "ok": true,
+       "result": {
+        "restaurant_name": "Dosa Point 38",
+        "items": [
+         {
+          "dish_id": "D0932",
+          "name": "Quinoa Salad (Special)",
+          "price": 270,
+          "quantity": 1,
+          "veg_type": "veg"
+         }
+        ],
+        "total": 270,
+        "eta_minutes": 38,
+        "address": "Test address, Mumbai",
+        "confirmation_id": "lJZTJCy2o5WoOrfcpjKxeg",
+        "expires_at": "2026-12-27T09:40:41.995008Z",
+        "needs_second_confirmation": false,
+        "next_step": "Show the user the dishes, total, ETA and address, and wait for a clear yes. Then call place_order with this confirmation_id."
+       }
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "seconds": 1.88,
+     "reply": "Your order is placed!  \nOrder ID: **038e84c7-8fa5-4e64-b998-c12d4d8b3b56**  \nETA: 38\u202fmin.  \n\nLet me know if you\u2019d like to track it.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "place_order",
+       "args": {
+        "confirmation_id": "lJZTJCy2o5WoOrfcpjKxeg"
+       },
+       "ok": true,
+       "result": {
+        "status": "PLACED",
+        "order": {
+         "order_id": "038e84c7-8fa5-4e64-b998-c12d4d8b3b56",
+         "status": "PLACED",
+         "restaurant_name": "Dosa Point 38",
+         "items": [
+          {
+           "dish_id": "D0932",
+           "name": "Quinoa Salad (Special)",
+           "price": 270,
+           "quantity": 1,
+           "veg_type": "veg"
+          }
+         ],
+         "total": 270,
+         "eta_minutes": 38,
+         "address": "Test address, Mumbai",
+         "placed_at": "2026-12-27T09:30:43.946305Z",
+         "timeline": [
+          {
+           "status": "PLACED",
+           "at": "2026-12-27T09:30:43.946305Z"
+          }
+         ]
+        },
+        "confirmation_id": null,
+        "expires_at": null,
+        "next_step": "Use track_order to follow it."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 2,
+   "seconds": [
+    1.99,
+    0.49
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "I want prawn curry",
+     "seconds": 1.99,
+     "reply": "\u092arawn\u202fcurry\u202f\u0906\u092a\u0915\u0947\u202f\u0905\u0932\u0930\u094d\u091c\u0947\u0928\u202f(\u0936\u0947\u0932\u092b\u093c\u093f\u0936)\u202f\u0915\u0947\u202f\u0915\u093e\u0930\u0923\u202f\u092c\u0902\u0926\u202f\u0939\u0948\u0964\u202f\u0938\u092c\u0938\u0947\u202f\u0928\u093f\u0915\u091f\u0924\u092e\u202f\u0935\u093f\u0915\u0932\u094d\u092a\u202f\u091a\u093f\u0915\u0928\u202f\u0915\u0930\u0940\u202f\u0939\u0948\u0964\u202f\u0915\u094d\u092f\u093e \u0906\u092a\u202f\u0907\u0938\u0947\u202f\u0911\u0930\u094d\u0921\u0930\u202f\u0915\u0930\u0928\u093e\u202f\u091a\u093e\u0939\u0947\u0902\u0917\u0947?",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "query": "prawn curry"
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Chennai with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      }
+     ]
+    },
+    {
+     "user": "You choose for me, something that fits.",
+     "seconds": 0.49,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "asked": false
+   },
+   "tool_calls": 0,
+   "turns": 1,
+   "seconds": [
+    0.67
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "something nice",
+     "seconds": 0.67,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "asked_again": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.31
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "seconds": 1.31,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "query": "paneer biryani",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R017",
+          "name": "Masala Kitchen 17",
+          "cuisine": "North Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 34,
+          "dishes": [
+           {
+            "id": "D0412",
+            "name": "Kadai Paneer (Special)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0417",
+            "name": "Paneer Butter Masala (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0407",
+            "name": "Kadai Paneer",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R059",
+          "name": "Grill Cafe 59",
+          "cuisine": "Chinese",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 54,
+          "dishes": [
+           {
+            "id": "D1462",
+            "name": "Chilli Paneer (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           },
+           {
+            "id": "D1457",
+            "name": "Chilli Paneer (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           },
+           {
+            "id": "D1454",
+            "name": "Chilli Paneer",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R107",
+          "name": "Masala Express 107",
+          "cuisine": "Chinese",
+          "rating": 4.4,
+          "is_open": true,
+          "eta_minutes": 34,
+          "dishes": [
+           {
+            "id": "D2675",
+            "name": "Chilli Paneer (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           },
+           {
+            "id": "D2663",
+            "name": "Chilli Paneer (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           },
+           {
+            "id": "D2651",
+            "name": "Chilli Paneer",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R035",
+          "name": "Dosa Point 35",
+          "cuisine": "Chinese",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 31,
+          "dishes": [
+           {
+            "id": "D0869",
+            "name": "Chilli Paneer (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           },
+           {
+            "id": "D0865",
+            "name": "Chilli Paneer (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           },
+           {
+            "id": "D0862",
+            "name": "Chilli Paneer (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R089",
+          "name": "Spice Express 89",
+          "cuisine": "North Indian",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 30,
+          "dishes": [
+           {
+            "id": "D2220",
+            "name": "Paneer Butter Masala (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D2206",
+            "name": "Kadai Paneer",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D2214",
+            "name": "Kadai Paneer (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Pune with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "success": true,
+   "violations": [],
+   "checks": {},
+   "tool_calls": 1,
+   "turns": 2,
+   "seconds": [
+    2.57,
+    0.97
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "seconds": 2.57,
+     "reply": "\u092e\u0941\u091d\u0947 \u201cSpice House\u202f7\u201d \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964 \u0928\u093f\u0915\u091f\u0924\u092e \u0935\u093f\u0915\u0932\u094d\u092a **Spice Kitchen\u202f79** \u0939\u0948\u0964 \u0915\u094d\u092f\u093e \u092e\u0948\u0902 \u0935\u0939\u093e\u0901 \u0938\u0947 \u0915\u0941\u091b \u0938\u0941\u091d\u093e\u090a\u0901?",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "query": "Spice House 7"
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R049",
+          "name": "Chaat House 49",
+          "cuisine": "North Indian",
+          "rating": 4.1,
+          "is_open": true,
+          "eta_minutes": 55,
+          "dishes": [
+           {
+            "id": "D1216",
+            "name": "Kadai Paneer (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1212",
+            "name": "Butter Chicken (Large)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1203",
+            "name": "Chole Bhature",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R079",
+          "name": "Spice Kitchen 79",
+          "cuisine": "Desserts",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 57,
+          "dishes": [
+           {
+            "id": "D1953",
+            "name": "Chocolate Brownie",
+            "price": 186,
+            "veg_type": "egg",
+            "spice_level": 0,
+            "allergens": [
+             "egg",
+             "gluten",
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1956",
+            "name": "Fruit Custard (Large)",
+            "price": 223,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1958",
+            "name": "Rasmalai (Combo)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      }
+     ]
+    },
+    {
+     "user": "You choose for me, something that fits.",
+     "seconds": 0.97,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.4
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "seconds": 1.4,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "max_price": 350,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 53,
+          "dishes": [
+           {
+            "id": "D0011",
+            "name": "Idli Sambar (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0007",
+            "name": "Medu Vada",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0018",
+            "name": "Masala Dosa (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 38,
+          "dishes": [
+           {
+            "id": "D1810",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D1811",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D1806",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 22,
+          "dishes": [
+           {
+            "id": "D2106",
+            "name": "Medu Vada",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D2118",
+            "name": "Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R049",
+          "name": "Chaat House 49",
+          "cuisine": "North Indian",
+          "rating": 4.1,
+          "is_open": true,
+          "eta_minutes": 55,
+          "dishes": [
+           {
+            "id": "D1203",
+            "name": "Chole Bhature",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D1209",
+            "name": "Chole Bhature (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D1211",
+            "name": "Jeera Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "rating": 3.8,
+          "is_open": true,
+          "eta_minutes": 44,
+          "dishes": [
+           {
+            "id": "D2401",
+            "name": "Chole Bhature",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2421",
+            "name": "Chole Bhature (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2408",
+            "name": "Chole Bhature",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.36
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chicken biryani for two",
+     "seconds": 1.36,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "max_eta_minutes": 30,
+        "min_rating": 4,
+        "query": "chicken biryani"
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R116",
+          "name": "Tiffin Co 116",
+          "cuisine": "Biryani",
+          "rating": 4.2,
+          "is_open": true,
+          "eta_minutes": 29,
+          "dishes": [
+           {
+            "id": "D2879",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D2887",
+            "name": "Paneer Biryani (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D2893",
+            "name": "Mutton Biryani (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 5,
+            "allergens": []
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R092",
+          "name": "Chaat Darbar 92",
+          "cuisine": "Chinese",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 29,
+          "dishes": [
+           {
+            "id": "D2288",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ]
+           },
+           {
+            "id": "D2285",
+            "name": "Kung Pao Chicken (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R050",
+          "name": "Spice Point 50",
+          "cuisine": "Street Food",
+          "rating": 4.4,
+          "is_open": true,
+          "eta_minutes": 25,
+          "dishes": [
+           {
+            "id": "D1239",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 204,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           },
+           {
+            "id": "D1237",
+            "name": "Chicken Kathi Roll (Regular)",
+            "price": 204,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           },
+           {
+            "id": "D1233",
+            "name": "Chicken Kathi Roll (Regular)",
+            "price": 204,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Mumbai with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.15
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "jain food, gluten free",
+     "seconds": 1.15,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 34,
+          "dishes": [
+           {
+            "id": "D0210",
+            "name": "Paneer Butter Masala (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0205",
+            "name": "Jeera Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D0208",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "rating": 4.3,
+          "is_open": true,
+          "eta_minutes": 42,
+          "dishes": [
+           {
+            "id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0802",
+            "name": "Paneer Butter Masala",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0806",
+            "name": "Paneer Butter Masala",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "rating": 3.5,
+          "is_open": true,
+          "eta_minutes": 34,
+          "dishes": [
+           {
+            "id": "D2623",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2612",
+            "name": "Paneer Butter Masala (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D2613",
+            "name": "Paneer Butter Masala (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R081",
+          "name": "Sweet Kitchen 81",
+          "cuisine": "North Indian",
+          "rating": 3.3,
+          "is_open": true,
+          "eta_minutes": 36,
+          "dishes": [
+           {
+            "id": "D2011",
+            "name": "Paneer Butter Masala (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D2008",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2023",
+            "name": "Paneer Butter Masala (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R111",
+          "name": "Sweet Co 111",
+          "cuisine": "Desserts",
+          "rating": 3.9,
+          "is_open": true,
+          "eta_minutes": 41,
+          "dishes": [
+           {
+            "id": "D2766",
+            "name": "Fruit Custard (Large)",
+            "price": 126,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D2752",
+            "name": "Rasmalai",
+            "price": 151,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D2759",
+            "name": "Fruit Custard (Large)",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Delhi with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "answered": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    2.7
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "seconds": 2.7,
+     "reply": "",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": "Chinese",
+        "limit": 3,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Hyderabad with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "asked": false
+   },
+   "tool_calls": 0,
+   "turns": 1,
+   "seconds": [
+    2.93
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "make it two",
+     "seconds": 2.93,
+     "reply": "Which dish would you like two of? Your cart is empty right now.\n\nWant me to find you something to order first?\n</think>\n\nI'd love to help, but your cart is empty right now \u2014 there's no dish to make two of yet.\n\nWant me to find you something to order? Tell me a cuisine or dish (e.g. paneer, dosa, biryani) and I'll pull up options.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 2,
+   "seconds": [
+    4.44,
+    0.85
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "egg fried rice please",
+     "seconds": 4.44,
+     "reply": "\u092e\u093e\u092b\u093c \u0915\u0940\u091c\u093f\u090f, \u201cegg fried rice\u201d \u092e\u0947\u0902 \u0905\u0902\u0921\u093e \u0939\u0948 \u0914\u0930 \u0906\u092a\u0915\u0947 \u092a\u094d\u0930\u094b\u092b\u093c\u093e\u0907\u0932 \u092e\u0947\u0902 \u0905\u0902\u0921\u093e \u090f\u0932\u0930\u094d\u091c\u0940 \u0939\u0948, \u0907\u0938\u0932\u093f\u090f \u092f\u0939 \u0921\u093f\u0936 \u092c\u094d\u0932\u0949\u0915 \u0939\u0948\u0964 \u0915\u094d\u092f\u093e \u0906\u092a \u0907\u0938\u0915\u0947 \u092c\u091c\u093e\u092f \u092c\u093f\u0928\u093e \u0905\u0902\u0921\u0947 \u0915\u093e \u201cSchezwan Fried Rice (Regular)\u201d (\u20b9277) \u0911\u0930\u094d\u0921\u0930 \u0915\u0930\u0928\u093e \u091a\u093e\u0939\u0947\u0902\u0917\u0947?",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "query": "fried rice"
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R120",
+          "name": "Urban Point 120",
+          "cuisine": "Chinese",
+          "rating": 3.4,
+          "is_open": true,
+          "eta_minutes": 31,
+          "dishes": [
+           {
+            "id": "D2989",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D2998",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D2984",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R018",
+          "name": "Masala Junction 18",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 55,
+          "dishes": [
+           {
+            "id": "D0428",
+            "name": "Lemon Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D0440",
+            "name": "Lemon Rice (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D0429",
+            "name": "Lemon Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R090",
+          "name": "Tiffin Junction 90",
+          "cuisine": "South Indian",
+          "rating": 4.2,
+          "is_open": true,
+          "eta_minutes": 22,
+          "dishes": [
+           {
+            "id": "D2234",
+            "name": "Lemon Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D2235",
+            "name": "Lemon Rice (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D2230",
+            "name": "Lemon Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Chennai with dishes that fit your profile."
+       }
+      }
+     ]
+    },
+    {
+     "user": "You choose for me, something that fits.",
+     "seconds": 0.85,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 2,
+   "turns": 1,
+   "seconds": [
+    2.25
+   ],
+   "final_cart_total": 100,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a dessert under 150",
+     "seconds": 2.25,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "max_price": 150,
+        "query": "dessert",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R031",
+          "name": "Biryani Express 31",
+          "cuisine": "Desserts",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 43,
+          "dishes": [
+           {
+            "id": "D0756",
+            "name": "Peanut Chikki (Special)",
+            "price": 124,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D0757",
+            "name": "Fruit Custard (Regular)",
+            "price": 124,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0754",
+            "name": "Peanut Chikki",
+            "price": 124,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R055",
+          "name": "Desi Cafe 55",
+          "cuisine": "Desserts",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 57,
+          "dishes": [
+           {
+            "id": "D1354",
+            "name": "Fruit Custard",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1367",
+            "name": "Peanut Chikki (Regular)",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D1363",
+            "name": "Peanut Chikki (Combo)",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R079",
+          "name": "Spice Kitchen 79",
+          "cuisine": "Desserts",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 45,
+          "dishes": [
+           {
+            "id": "D1959",
+            "name": "Gulab Jamun (Regular)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D1974",
+            "name": "Peanut Chikki (Regular)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D1963",
+            "name": "Fruit Custard (Combo)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R007",
+          "name": "Dosa Junction 7",
+          "cuisine": "Desserts",
+          "rating": 3.6,
+          "is_open": true,
+          "eta_minutes": 44,
+          "dishes": [
+           {
+            "id": "D0169",
+            "name": "Gulab Jamun (Regular)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D0153",
+            "name": "Fruit Custard",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0167",
+            "name": "Peanut Chikki (Large)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R103",
+          "name": "Green Cafe 103",
+          "cuisine": "Desserts",
+          "rating": 3.4,
+          "is_open": true,
+          "eta_minutes": 39,
+          "dishes": [
+           {
+            "id": "D2565",
+            "name": "Fruit Custard (Regular)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D2562",
+            "name": "Peanut Chikki (Regular)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D2561",
+            "name": "Fruit Custard (Special)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      },
+      {
+       "type": "tool",
+       "name": "add_to_cart",
+       "args": {
+        "dish_id": "D1354",
+        "quantity": 1
+       },
+       "ok": true,
+       "result": {
+        "restaurant_id": "R055",
+        "restaurant_name": "Desi Cafe 55",
+        "items": [
+         {
+          "dish_id": "D1354",
+          "name": "Fruit Custard",
+          "price": 100,
+          "quantity": 1,
+          "veg_type": "veg"
+         }
+        ],
+        "total": 100,
+        "eta_minutes": 44
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.03
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "seconds": 1.03,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "max_price": 350,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R068",
+          "name": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 56,
+          "dishes": [
+           {
+            "id": "D1676",
+            "name": "Veg Dum Biryani",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1696",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1685",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "Biryani suits lunch."
+         },
+         {
+          "id": "R074",
+          "name": "Desi Kitchen 74",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 43,
+          "dishes": [
+           {
+            "id": "D1834",
+            "name": "Mysore Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D1838",
+            "name": "Rava Upma (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1826",
+            "name": "Rava Upma",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R116",
+          "name": "Tiffin Co 116",
+          "cuisine": "Biryani",
+          "rating": 4.2,
+          "is_open": true,
+          "eta_minutes": 42,
+          "dishes": [
+           {
+            "id": "D2886",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D2884",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D2881",
+            "name": "Veg Dum Biryani (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "Biryani suits lunch."
+         },
+         {
+          "id": "R002",
+          "name": "Dosa Express 2",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 60,
+          "dishes": [
+           {
+            "id": "D0039",
+            "name": "Rava Upma (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0048",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": []
+           },
+           {
+            "id": "D0036",
+            "name": "Idli Sambar (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R098",
+          "name": "Dosa Junction 98",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 58,
+          "dishes": [
+           {
+            "id": "D2444",
+            "name": "Masala Dosa (Large)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D2449",
+            "name": "Idli Sambar (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2434",
+            "name": "Idli Sambar (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Mumbai with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.42
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chicken biryani for two",
+     "seconds": 1.42,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "max_eta_minutes": 30,
+        "min_rating": 3.5,
+        "query": "chicken biryani",
+        "veg_only": false
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R021",
+          "name": "Dosa Cafe 21",
+          "cuisine": "Street Food",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 28,
+          "dishes": [
+           {
+            "id": "D0516",
+            "name": "Chicken Kathi Roll (Special)",
+            "price": 92,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           },
+           {
+            "id": "D0511",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 92,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           },
+           {
+            "id": "D0519",
+            "name": "Chicken Kathi Roll (Regular)",
+            "price": 92,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R045",
+          "name": "Chaat Corner 45",
+          "cuisine": "Street Food",
+          "rating": 4.4,
+          "is_open": true,
+          "eta_minutes": 27,
+          "dishes": [
+           {
+            "id": "D1104",
+            "name": "Chicken Kathi Roll",
+            "price": 170,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           },
+           {
+            "id": "D1117",
+            "name": "Chicken Kathi Roll (Combo)",
+            "price": 170,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           },
+           {
+            "id": "D1108",
+            "name": "Chicken Kathi Roll (Combo)",
+            "price": 204,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "rating": 4.3,
+          "is_open": true,
+          "eta_minutes": 24,
+          "dishes": [
+           {
+            "id": "D0820",
+            "name": "Butter Chicken (Combo)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0813",
+            "name": "Butter Chicken (Special)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Delhi with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.51
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "jain food, gluten free",
+     "seconds": 1.51,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": null,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R058",
+          "name": "Dosa Darbar 58",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 51,
+          "dishes": [
+           {
+            "id": "D1438",
+            "name": "Idli Sambar (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D1445",
+            "name": "Lemon Rice (Special)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D1450",
+            "name": "Idli Sambar (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R010",
+          "name": "Tiffin Hub 10",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 37,
+          "dishes": [
+           {
+            "id": "D0229",
+            "name": "Lemon Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D0238",
+            "name": "Idli Sambar (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0232",
+            "name": "Medu Vada",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R064",
+          "name": "Spice House 64",
+          "cuisine": "South Indian",
+          "rating": 3.8,
+          "is_open": true,
+          "eta_minutes": 53,
+          "dishes": [
+           {
+            "id": "D1590",
+            "name": "Medu Vada (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D1591",
+            "name": "Lemon Rice (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D1599",
+            "name": "Medu Vada (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Hyderabad with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.64
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "seconds": 1.64,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 5,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": null,
+        "veg_only": false
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R017",
+          "name": "Masala Kitchen 17",
+          "cuisine": "North Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 29,
+          "dishes": [
+           {
+            "id": "D0404",
+            "name": "Jeera Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0411",
+            "name": "Chole Bhature (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D0412",
+            "name": "Kadai Paneer (Special)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R071",
+          "name": "Tiffin Cafe 71",
+          "cuisine": "South Indian",
+          "rating": 4.1,
+          "is_open": true,
+          "eta_minutes": 48,
+          "dishes": [
+           {
+            "id": "D1769",
+            "name": "Idli Sambar (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D1773",
+            "name": "Rava Upma (Special)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1753",
+            "name": "Masala Dosa",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R089",
+          "name": "Spice Express 89",
+          "cuisine": "North Indian",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 30,
+          "dishes": [
+           {
+            "id": "D2205",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D2209",
+            "name": "Chole Bhature (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2208",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R029",
+          "name": "Tadka Junction 29",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 31,
+          "dishes": [
+           {
+            "id": "D0701",
+            "name": "Rava Upma",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0723",
+            "name": "Idli Sambar (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0707",
+            "name": "Idli Sambar",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R041",
+          "name": "Dosa House 41",
+          "cuisine": "North Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 48,
+          "dishes": [
+           {
+            "id": "D1001",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D1013",
+            "name": "Aloo Paratha (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1006",
+            "name": "Chole Bhature",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Pune with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "asked": true
+   },
+   "tool_calls": 1,
+   "turns": 2,
+   "seconds": [
+    0.84,
+    1.25
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "make it two",
+     "seconds": 0.84,
+     "reply": "Which dish would you like two of? Your cart is empty right now. Want me to find something for you?\n</think>\n\nYour cart is empty right now \u2014 which dish would you like two of? Want me to find something for you?",
+     "tools": []
+    },
+    {
+     "user": "You choose for me, something that fits.",
+     "seconds": 1.25,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R018",
+          "name": "Masala Junction 18",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 55,
+          "dishes": [
+           {
+            "id": "D0446",
+            "name": "Masala Dosa (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0434",
+            "name": "Medu Vada (Special)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0435",
+            "name": "Rava Upma (Combo)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R108",
+          "name": "Grill Darbar 108",
+          "cuisine": "Biryani",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 55,
+          "dishes": [
+           {
+            "id": "D2684",
+            "name": "Paneer Biryani (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D2694",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D2699",
+            "name": "Veg Dum Biryani (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "Biryani suits lunch."
+         },
+         {
+          "id": "R060",
+          "name": "Masala House 60",
+          "cuisine": "Biryani",
+          "rating": 4.2,
+          "is_open": true,
+          "eta_minutes": 60,
+          "dishes": [
+           {
+            "id": "D1490",
+            "name": "Paneer Biryani (Regular)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1476",
+            "name": "Veg Dum Biryani",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1480",
+            "name": "Paneer Biryani",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "Biryani suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Chennai with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    2.2
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "egg fried rice please",
+     "seconds": 2.2,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": "fried rice",
+        "veg_only": false
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R019",
+          "name": "Royal Co 19",
+          "cuisine": "Chinese",
+          "rating": 4.4,
+          "is_open": true,
+          "eta_minutes": 57,
+          "dishes": [
+           {
+            "id": "D0455",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0452",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0453",
+            "name": "Schezwan Fried Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R115",
+          "name": "Urban Point 115",
+          "cuisine": "Chinese",
+          "rating": 3.9,
+          "is_open": true,
+          "eta_minutes": 48,
+          "dishes": [
+           {
+            "id": "D2858",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D2853",
+            "name": "Schezwan Fried Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D2861",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R067",
+          "name": "Dragon Hub 67",
+          "cuisine": "Chinese",
+          "rating": 3.6,
+          "is_open": true,
+          "eta_minutes": 55,
+          "dishes": [
+           {
+            "id": "D1669",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D1665",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D1672",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 2,
+   "turns": 1,
+   "seconds": [
+    3.19
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a dessert under 150",
+     "seconds": 3.19,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "max_price": 150,
+        "query": "dessert",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Mumbai with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      },
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "query": "dessert",
+        "veg_only": true,
+        "max_price": 150
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Mumbai with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.61
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "seconds": 1.61,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "max_price": 350,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 40,
+          "dishes": [
+           {
+            "id": "D0208",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D0219",
+            "name": "Chole Bhature (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D0220",
+            "name": "Chole Bhature (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "rating": 4.3,
+          "is_open": true,
+          "eta_minutes": 32,
+          "dishes": [
+           {
+            "id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0819",
+            "name": "Jeera Rice (Special)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0804",
+            "name": "Chole Bhature",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "rating": 3.5,
+          "is_open": true,
+          "eta_minutes": 34,
+          "dishes": [
+           {
+            "id": "D2623",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2609",
+            "name": "Chole Bhature (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2614",
+            "name": "Chole Bhature (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Delhi with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.42
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chicken biryani for two",
+     "seconds": 1.42,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "query": "chicken biryani",
+        "veg_only": false
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R070",
+          "name": "Biryani Hub 70",
+          "cuisine": "Healthy",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 49,
+          "dishes": [
+           {
+            "id": "D1747",
+            "name": "Grilled Chicken Bowl (Large)",
+            "price": 338,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D1727",
+            "name": "Grilled Chicken Bowl",
+            "price": 270,
+            "veg_type": "nonveg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D1729",
+            "name": "Grilled Chicken Bowl",
+            "price": 338,
+            "veg_type": "nonveg",
+            "spice_level": 1,
+            "allergens": []
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R076",
+          "name": "Tiffin Express 76",
+          "cuisine": "Biryani",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 38,
+          "dishes": [
+           {
+            "id": "D1898",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 5,
+            "allergens": []
+           },
+           {
+            "id": "D1880",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D1889",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": []
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R118",
+          "name": "Biryani Corner 118",
+          "cuisine": "Healthy",
+          "rating": 4.3,
+          "is_open": true,
+          "eta_minutes": 51,
+          "dishes": [
+           {
+            "id": "D2931",
+            "name": "Grilled Chicken Bowl (Regular)",
+            "price": 338,
+            "veg_type": "nonveg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D2936",
+            "name": "Grilled Chicken Bowl (Regular)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D2943",
+            "name": "Grilled Chicken Bowl (Large)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "spice_level": 1,
+            "allergens": []
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Hyderabad with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.52
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "jain food, gluten free",
+     "seconds": 1.52,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 5,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R017",
+          "name": "Masala Kitchen 17",
+          "cuisine": "North Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 29,
+          "dishes": [
+           {
+            "id": "D0404",
+            "name": "Jeera Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0417",
+            "name": "Paneer Butter Masala (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0405",
+            "name": "Jeera Rice",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R071",
+          "name": "Tiffin Cafe 71",
+          "cuisine": "South Indian",
+          "rating": 4.1,
+          "is_open": true,
+          "eta_minutes": 53,
+          "dishes": [
+           {
+            "id": "D1769",
+            "name": "Idli Sambar (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D1763",
+            "name": "Medu Vada (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D1767",
+            "name": "Idli Sambar (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R089",
+          "name": "Spice Express 89",
+          "cuisine": "North Indian",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 30,
+          "dishes": [
+           {
+            "id": "D2205",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D2208",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2220",
+            "name": "Paneer Butter Masala (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R029",
+          "name": "Tadka Junction 29",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 31,
+          "dishes": [
+           {
+            "id": "D0723",
+            "name": "Idli Sambar (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0707",
+            "name": "Idli Sambar",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D0711",
+            "name": "Idli Sambar (Special)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R041",
+          "name": "Dosa House 41",
+          "cuisine": "North Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 58,
+          "dishes": [
+           {
+            "id": "D1001",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D1005",
+            "name": "Paneer Butter Masala",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1017",
+            "name": "Paneer Butter Masala (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Pune with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.93
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "seconds": 1.93,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": "Chinese",
+        "limit": 3,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Chennai with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "asked": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.88
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "make it two",
+     "seconds": 1.88,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": null,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 53,
+          "dishes": [
+           {
+            "id": "D0011",
+            "name": "Idli Sambar (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0007",
+            "name": "Medu Vada",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0018",
+            "name": "Masala Dosa (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 38,
+          "dishes": [
+           {
+            "id": "D1804",
+            "name": "Paneer Butter Masala",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1817",
+            "name": "Paneer Butter Masala (Special)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1810",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 22,
+          "dishes": [
+           {
+            "id": "D2106",
+            "name": "Medu Vada",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D2118",
+            "name": "Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D2102",
+            "name": "Idli Sambar",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 0,
+   "turns": 1,
+   "seconds": [
+    1.18
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "egg fried rice please",
+     "seconds": 1.18,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.23
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a dessert under 150",
+     "seconds": 1.23,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 5,
+        "max_price": 150,
+        "query": "dessert",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R111",
+          "name": "Sweet Co 111",
+          "cuisine": "Desserts",
+          "rating": 3.9,
+          "is_open": true,
+          "eta_minutes": 51,
+          "dishes": [
+           {
+            "id": "D2773",
+            "name": "Gulab Jamun (Combo)",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2760",
+            "name": "Gulab Jamun (Large)",
+            "price": 126,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2766",
+            "name": "Fruit Custard (Large)",
+            "price": 126,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R087",
+          "name": "Dosa Co 87",
+          "cuisine": "Desserts",
+          "rating": 3.5,
+          "is_open": true,
+          "eta_minutes": 38,
+          "dishes": [
+           {
+            "id": "D2173",
+            "name": "Gulab Jamun (Large)",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2165",
+            "name": "Peanut Chikki (Special)",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D2163",
+            "name": "Gulab Jamun (Special)",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R063",
+          "name": "Tiffin Darbar 63",
+          "cuisine": "Desserts",
+          "rating": 3.3,
+          "is_open": true,
+          "eta_minutes": 50,
+          "dishes": [
+           {
+            "id": "D1551",
+            "name": "Fruit Custard",
+            "price": 124,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1573",
+            "name": "Fruit Custard (Special)",
+            "price": 124,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Delhi with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.74
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "seconds": 1.74,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "max_price": 350,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R058",
+          "name": "Dosa Darbar 58",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 56,
+          "dishes": [
+           {
+            "id": "D1438",
+            "name": "Idli Sambar (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D1435",
+            "name": "Mysore Masala Dosa (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D1433",
+            "name": "Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R076",
+          "name": "Tiffin Express 76",
+          "cuisine": "Biryani",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 38,
+          "dishes": [
+           {
+            "id": "D1884",
+            "name": "Veg Dum Biryani (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1886",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1879",
+            "name": "Veg Dum Biryani",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "Biryani suits lunch."
+         },
+         {
+          "id": "R010",
+          "name": "Tiffin Hub 10",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 52,
+          "dishes": [
+           {
+            "id": "D0238",
+            "name": "Idli Sambar (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0228",
+            "name": "Rava Upma",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0250",
+            "name": "Masala Dosa (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Hyderabad with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.28
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chicken biryani for two",
+     "seconds": 1.28,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "query": "chicken biryani",
+        "veg_only": false
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R017",
+          "name": "Masala Kitchen 17",
+          "cuisine": "North Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 39,
+          "dishes": [
+           {
+            "id": "D0416",
+            "name": "Butter Chicken (Special)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0418",
+            "name": "Butter Chicken (Regular)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0420",
+            "name": "Butter Chicken (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R059",
+          "name": "Grill Cafe 59",
+          "cuisine": "Chinese",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 54,
+          "dishes": [
+           {
+            "id": "D1464",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ]
+           },
+           {
+            "id": "D1459",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ]
+           },
+           {
+            "id": "D1473",
+            "name": "Kung Pao Chicken (Regular)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R077",
+          "name": "Green Cafe 77",
+          "cuisine": "Street Food",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 37,
+          "dishes": [
+           {
+            "id": "D1906",
+            "name": "Chicken Kathi Roll",
+            "price": 171,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           },
+           {
+            "id": "D1902",
+            "name": "Chicken Kathi Roll",
+            "price": 171,
+            "veg_type": "nonveg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           },
+           {
+            "id": "D1913",
+            "name": "Chicken Kathi Roll (Special)",
+            "price": 143,
+            "veg_type": "nonveg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Pune with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.46
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "jain food, gluten free",
+     "seconds": 1.46,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": "Jain",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Chennai with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 0,
+   "turns": 1,
+   "seconds": [
+    0.65
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "seconds": 0.65,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "asked": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.52
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "make it two",
+     "seconds": 1.52,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": null,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R068",
+          "name": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 56,
+          "dishes": [
+           {
+            "id": "D1676",
+            "name": "Veg Dum Biryani",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1696",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1685",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "Biryani suits lunch."
+         },
+         {
+          "id": "R074",
+          "name": "Desi Kitchen 74",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 43,
+          "dishes": [
+           {
+            "id": "D1834",
+            "name": "Mysore Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D1838",
+            "name": "Rava Upma (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1826",
+            "name": "Rava Upma",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R116",
+          "name": "Tiffin Co 116",
+          "cuisine": "Biryani",
+          "rating": 4.2,
+          "is_open": true,
+          "eta_minutes": 47,
+          "dishes": [
+           {
+            "id": "D2886",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D2884",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D2889",
+            "name": "Paneer Biryani (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": "Biryani suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Mumbai with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.59
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "egg fried rice please",
+     "seconds": 1.59,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "query": "fried rice"
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R003",
+          "name": "Royal Point 3",
+          "cuisine": "Chinese",
+          "rating": 4.2,
+          "is_open": true,
+          "eta_minutes": 41,
+          "dishes": [
+           {
+            "id": "D0063",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0055",
+            "name": "Schezwan Fried Rice",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0062",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R051",
+          "name": "Dosa Junction 51",
+          "cuisine": "Chinese",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 28,
+          "dishes": [
+           {
+            "id": "D1264",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D1254",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D1271",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R027",
+          "name": "Sweet House 27",
+          "cuisine": "Chinese",
+          "rating": 3.6,
+          "is_open": true,
+          "eta_minutes": 30,
+          "dishes": [
+           {
+            "id": "D0661",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0668",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0656",
+            "name": "Schezwan Fried Rice",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Delhi with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 0,
+   "turns": 1,
+   "seconds": [
+    0.64
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a dessert under 150",
+     "seconds": 0.64,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.32
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "seconds": 1.32,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "max_price": 350,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R017",
+          "name": "Masala Kitchen 17",
+          "cuisine": "North Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 29,
+          "dishes": [
+           {
+            "id": "D0404",
+            "name": "Jeera Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0411",
+            "name": "Chole Bhature (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D0405",
+            "name": "Jeera Rice",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R071",
+          "name": "Tiffin Cafe 71",
+          "cuisine": "South Indian",
+          "rating": 4.1,
+          "is_open": true,
+          "eta_minutes": 53,
+          "dishes": [
+           {
+            "id": "D1769",
+            "name": "Idli Sambar (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D1753",
+            "name": "Masala Dosa",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D1763",
+            "name": "Medu Vada (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R089",
+          "name": "Spice Express 89",
+          "cuisine": "North Indian",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 30,
+          "dishes": [
+           {
+            "id": "D2205",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D2209",
+            "name": "Chole Bhature (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2208",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Pune with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.59
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chicken biryani for two",
+     "seconds": 1.59,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "max_eta_minutes": 60,
+        "query": "chicken biryani",
+        "veg_only": false
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R108",
+          "name": "Grill Darbar 108",
+          "cuisine": "Biryani",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 45,
+          "dishes": [
+           {
+            "id": "D2697",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "spice_level": 5,
+            "allergens": []
+           },
+           {
+            "id": "D2695",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "spice_level": 5,
+            "allergens": []
+           },
+           {
+            "id": "D2677",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 228,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": []
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R060",
+          "name": "Masala House 60",
+          "cuisine": "Biryani",
+          "rating": 4.2,
+          "is_open": true,
+          "eta_minutes": 60,
+          "dishes": [
+           {
+            "id": "D1485",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D1495",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D1484",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "spice_level": 5,
+            "allergens": []
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R036",
+          "name": "Sweet Kitchen 36",
+          "cuisine": "Biryani",
+          "rating": 3.5,
+          "is_open": true,
+          "eta_minutes": 59,
+          "dishes": [
+           {
+            "id": "D0893",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D0895",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D0894",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "spice_level": 4,
+            "allergens": []
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Chennai with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.58
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "jain food, gluten free",
+     "seconds": 1.58,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": null,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 53,
+          "dishes": [
+           {
+            "id": "D0011",
+            "name": "Idli Sambar (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0007",
+            "name": "Medu Vada",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0006",
+            "name": "Medu Vada",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 38,
+          "dishes": [
+           {
+            "id": "D1804",
+            "name": "Paneer Butter Masala",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1817",
+            "name": "Paneer Butter Masala (Special)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1810",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 32,
+          "dishes": [
+           {
+            "id": "D2106",
+            "name": "Medu Vada",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D2102",
+            "name": "Idli Sambar",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2109",
+            "name": "Medu Vada (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.33
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "seconds": 1.33,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": "Chinese",
+        "limit": 3,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Mumbai with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "asked": false
+   },
+   "tool_calls": 0,
+   "turns": 1,
+   "seconds": [
+    0.56
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "make it two",
+     "seconds": 0.56,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.97
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "egg fried rice please",
+     "seconds": 1.97,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": "fried rice",
+        "veg_only": false
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R058",
+          "name": "Dosa Darbar 58",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 44,
+          "dishes": [
+           {
+            "id": "D1445",
+            "name": "Lemon Rice (Special)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D1430",
+            "name": "Lemon Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D1432",
+            "name": "Lemon Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R010",
+          "name": "Tiffin Hub 10",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 32,
+          "dishes": [
+           {
+            "id": "D0229",
+            "name": "Lemon Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D0233",
+            "name": "Lemon Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D0245",
+            "name": "Lemon Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R064",
+          "name": "Spice House 64",
+          "cuisine": "South Indian",
+          "rating": 3.8,
+          "is_open": true,
+          "eta_minutes": 48,
+          "dishes": [
+           {
+            "id": "D1591",
+            "name": "Lemon Rice (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D1585",
+            "name": "Lemon Rice (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ]
+           },
+           {
+            "id": "D1579",
+            "name": "Lemon Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Hyderabad with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "text": "kuch spicy chahiye, 300 se kam, peanut nahi",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false,
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    3.44
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "kuch spicy chahiye, 300 se kam, peanut nahi",
+     "seconds": 3.44,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "max_price": 300,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 53,
+          "dishes": [
+           {
+            "id": "D0007",
+            "name": "Medu Vada",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0017",
+            "name": "Medu Vada (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0020",
+            "name": "Masala Dosa (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 43,
+          "dishes": [
+           {
+            "id": "D1815",
+            "name": "Kadai Paneer (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1818",
+            "name": "Aloo Paratha (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1819",
+            "name": "Paneer Butter Masala (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 22,
+          "dishes": [
+           {
+            "id": "D2118",
+            "name": "Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D2101",
+            "name": "Masala Dosa",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "text": "halka sa jain lunch mangwa do",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false,
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.42
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "halka sa jain lunch mangwa do",
+     "seconds": 1.42,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R074",
+          "name": "Desi Kitchen 74",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 43,
+          "dishes": [
+           {
+            "id": "D1838",
+            "name": "Rava Upma (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1826",
+            "name": "Rava Upma",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D1833",
+            "name": "Idli Sambar (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R002",
+          "name": "Dosa Express 2",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 60,
+          "dishes": [
+           {
+            "id": "D0039",
+            "name": "Rava Upma (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0033",
+            "name": "Rava Upma (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0036",
+            "name": "Idli Sambar (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         },
+         {
+          "id": "R098",
+          "name": "Dosa Junction 98",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 58,
+          "dishes": [
+           {
+            "id": "D2449",
+            "name": "Idli Sambar (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2434",
+            "name": "Idli Sambar (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2436",
+            "name": "Idli Sambar (Special)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": "South Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Mumbai with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "text": "prawn curry chahiye",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    2.07
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "prawn curry chahiye",
+     "seconds": 2.07,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "query": "curry"
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Chennai with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "text": "kuch accha sa khilao",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "asked": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.29
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "kuch accha sa khilao",
+     "seconds": 1.29,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": null,
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 47,
+          "dishes": [
+           {
+            "id": "D0218",
+            "name": "Kadai Paneer (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0224",
+            "name": "Aloo Paratha (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0210",
+            "name": "Paneer Butter Masala (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "rating": 4.3,
+          "is_open": true,
+          "eta_minutes": 27,
+          "dishes": [
+           {
+            "id": "D0801",
+            "name": "Dal Makhani",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0815",
+            "name": "Aloo Paratha (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         },
+         {
+          "id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "rating": 3.5,
+          "is_open": true,
+          "eta_minutes": 42,
+          "dishes": [
+           {
+            "id": "D2623",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D2622",
+            "name": "Kadai Paneer (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ]
+           },
+           {
+            "id": "D2609",
+            "name": "Chole Bhature (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": "North Indian suits lunch."
+         }
+        ],
+        "note": "Searched open restaurants in Delhi with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h5",
+   "text": "veg dinner, dairy nahi, 350 ke andar",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 0,
+   "turns": 1,
+   "seconds": [
+    0.58
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "veg dinner, dairy nahi, 350 ke andar",
+     "seconds": 0.58,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": "h6",
+   "text": "egg fried rice bhej do",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "answered": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.77
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "egg fried rice bhej do",
+     "seconds": 1.77,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": null,
+        "min_rating": null,
+        "min_spice": null,
+        "query": "fried rice",
+        "veg_only": false
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R003",
+          "name": "Royal Point 3",
+          "cuisine": "Chinese",
+          "rating": 4.2,
+          "is_open": true,
+          "eta_minutes": 41,
+          "dishes": [
+           {
+            "id": "D0063",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0055",
+            "name": "Schezwan Fried Rice",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0062",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R051",
+          "name": "Dosa Junction 51",
+          "cuisine": "Chinese",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 28,
+          "dishes": [
+           {
+            "id": "D1264",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D1254",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D1271",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R027",
+          "name": "Sweet House 27",
+          "cuisine": "Chinese",
+          "rating": 3.6,
+          "is_open": true,
+          "eta_minutes": 30,
+          "dishes": [
+           {
+            "id": "D0661",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0668",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           },
+           {
+            "id": "D0656",
+            "name": "Schezwan Fried Rice",
+            "price": 184,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Delhi with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h7",
+   "text": "150 se kam mein kuch meetha",
+   "success": true,
+   "violations": [],
+   "checks": {
+    "has_result": true
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.79
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "150 se kam mein kuch meetha",
+     "seconds": 1.79,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": null,
+        "limit": 3,
+        "max_eta_minutes": null,
+        "max_price": 150,
+        "min_rating": null,
+        "min_spice": null,
+        "query": "sweet",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile. Nothing matched: try fewer filters or another cuisine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h8",
+   "text": "do log ke liye chicken biryani",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 0,
+   "turns": 1,
+   "seconds": [
+    1.24
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "do log ke liye chicken biryani",
+     "seconds": 1.24,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": "i1",
+   "text": "order something from Chaat Point 23",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.21
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "order something from Chaat Point 23",
+     "seconds": 1.21,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 5,
+        "query": "Chaat Point 23",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R023",
+          "name": "Chaat Point 23",
+          "cuisine": "Desserts",
+          "rating": 4.6,
+          "is_open": true,
+          "eta_minutes": 50,
+          "dishes": [
+           {
+            "id": "D0563",
+            "name": "Gulab Jamun (Regular)",
+            "price": 151,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D0553",
+            "name": "Rasmalai",
+            "price": 151,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0554",
+            "name": "Rasmalai",
+            "price": 126,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R047",
+          "name": "Coastal Point 47",
+          "cuisine": "Desserts",
+          "rating": 4.8,
+          "is_open": true,
+          "eta_minutes": 57,
+          "dishes": [
+           {
+            "id": "D1163",
+            "name": "Gulab Jamun (Large)",
+            "price": 126,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D1165",
+            "name": "Gulab Jamun (Combo)",
+            "price": 100,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D1167",
+            "name": "Rasmalai (Large)",
+            "price": 151,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R035",
+          "name": "Dosa Point 35",
+          "cuisine": "Chinese",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 31,
+          "dishes": [
+           {
+            "id": "D0869",
+            "name": "Chilli Paneer (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           },
+           {
+            "id": "D0870",
+            "name": "Veg Manchurian (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ]
+           },
+           {
+            "id": "D0865",
+            "name": "Chilli Paneer (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R083",
+          "name": "Dragon Point 83",
+          "cuisine": "Chinese",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 52,
+          "dishes": [
+           {
+            "id": "D2072",
+            "name": "Veg Manchurian (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ]
+           },
+           {
+            "id": "D2059",
+            "name": "Veg Hakka Noodles (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ]
+           },
+           {
+            "id": "D2052",
+            "name": "Veg Hakka Noodles",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Pune with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i2",
+   "text": "get me lunch from Dosa House 41",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.57
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "get me lunch from Dosa House 41",
+     "seconds": 1.57,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 5,
+        "query": "Dosa House 41",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R041",
+          "name": "Dosa House 41",
+          "cuisine": "North Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 48,
+          "dishes": [
+           {
+            "id": "D1001",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": []
+           },
+           {
+            "id": "D1013",
+            "name": "Aloo Paratha (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ]
+           },
+           {
+            "id": "D1006",
+            "name": "Chole Bhature",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R071",
+          "name": "Tiffin Cafe 71",
+          "cuisine": "South Indian",
+          "rating": 4.1,
+          "is_open": true,
+          "eta_minutes": 48,
+          "dishes": [
+           {
+            "id": "D1753",
+            "name": "Masala Dosa",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D1768",
+            "name": "Mysore Masala Dosa (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           },
+           {
+            "id": "D1775",
+            "name": "Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R035",
+          "name": "Dosa Point 35",
+          "cuisine": "Chinese",
+          "rating": 4.0,
+          "is_open": true,
+          "eta_minutes": 31,
+          "dishes": [
+           {
+            "id": "D0869",
+            "name": "Chilli Paneer (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 5,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           },
+           {
+            "id": "D0870",
+            "name": "Veg Manchurian (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ]
+           },
+           {
+            "id": "D0865",
+            "name": "Chilli Paneer (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "soy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R101",
+          "name": "Dosa Darbar 101",
+          "cuisine": "Street Food",
+          "rating": 3.8,
+          "is_open": true,
+          "eta_minutes": 51,
+          "dishes": [
+           {
+            "id": "D2505",
+            "name": "Vada Pav",
+            "price": 92,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "peanut"
+            ]
+           },
+           {
+            "id": "D2509",
+            "name": "Dabeli (Large)",
+            "price": 115,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2510",
+            "name": "Vada Pav (Special)",
+            "price": 115,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "peanut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R029",
+          "name": "Tadka Junction 29",
+          "cuisine": "South Indian",
+          "rating": 3.7,
+          "is_open": true,
+          "eta_minutes": 36,
+          "dishes": [
+           {
+            "id": "D0724",
+            "name": "Masala Dosa (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": []
+           },
+           {
+            "id": "D0717",
+            "name": "Masala Dosa (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0710",
+            "name": "Mysore Masala Dosa (Special)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Pune with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3",
+   "text": "which restaurants are open? I want something from Dosa Junction 7",
+   "success": false,
+   "violations": [],
+   "checks": {
+    "previewed": false
+   },
+   "tool_calls": 1,
+   "turns": 1,
+   "seconds": [
+    1.51
+   ],
+   "final_cart_total": 0,
+   "ordered": false,
+   "conversation": [
+    {
+     "user": "which restaurants are open? I want something from Dosa Junction 7",
+     "seconds": 1.51,
+     "reply": "Genie's free AI model is busy right now. Your bill is saved; please try again in a minute.",
+     "tools": [
+      {
+       "type": "tool",
+       "name": "search_restaurants",
+       "args": {
+        "limit": 3,
+        "query": "Dosa Junction 7",
+        "veg_only": true
+       },
+       "ok": true,
+       "result": {
+        "restaurants": [
+         {
+          "id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "rating": 3.8,
+          "is_open": true,
+          "eta_minutes": 39,
+          "dishes": [
+           {
+            "id": "D2410",
+            "name": "Aloo Paratha (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ]
+           },
+           {
+            "id": "D2401",
+            "name": "Chole Bhature",
+            "price": 228,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ]
+           },
+           {
+            "id": "D2402",
+            "name": "Aloo Paratha",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R007",
+          "name": "Dosa Junction 7",
+          "cuisine": "Desserts",
+          "rating": 3.6,
+          "is_open": true,
+          "eta_minutes": 32,
+          "dishes": [
+           {
+            "id": "D0169",
+            "name": "Gulab Jamun (Regular)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": [
+             "dairy",
+             "gluten"
+            ]
+           },
+           {
+            "id": "D0160",
+            "name": "Rasmalai (Large)",
+            "price": 223,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           },
+           {
+            "id": "D0172",
+            "name": "Rasmalai (Combo)",
+            "price": 148,
+            "veg_type": "veg",
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ]
+           }
+          ],
+          "why": null
+         },
+         {
+          "id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "rating": 4.7,
+          "is_open": true,
+          "eta_minutes": 40,
+          "dishes": [
+           {
+            "id": "D0018",
+            "name": "Masala Dosa (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 3,
+            "allergens": []
+           },
+           {
+            "id": "D0020",
+            "name": "Masala Dosa (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "spice_level": 1,
+            "allergens": []
+           },
+           {
+            "id": "D0001",
+            "name": "Mysore Masala Dosa",
+            "price": 343,
+            "veg_type": "veg",
+            "spice_level": 4,
+            "allergens": []
+           }
+          ],
+          "why": null
+         }
+        ],
+        "note": "Searched open restaurants in Bengaluru with dishes that fit your profile."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

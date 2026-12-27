@@ -1,5 +1,7 @@
 """One streaming chat step against any OpenAI-compatible model, with fallback models."""
 
+import asyncio
+import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Any
@@ -7,6 +9,10 @@ from typing import Any
 from openai import APIError, AsyncOpenAI
 
 from app.config import settings
+
+# Free tiers allow about one request a second per model (Mistral's limit), and a turn makes
+# several steps back to back. ponytail: one gap per model per process; fine for one instance.
+MIN_GAP = 1.1
 
 
 @dataclass
@@ -31,6 +37,15 @@ class LLM:
             for model in settings.llm_fallback_model.split(","):
                 if model.strip():
                     self.models.append((fallback, model.strip()))
+        self.last_call = {model: 0.0 for _, model in self.models}
+        self.locks = {model: asyncio.Lock() for _, model in self.models}
+
+    async def _wait_turn(self, model: str) -> None:
+        async with self.locks[model]:
+            wait = self.last_call[model] + MIN_GAP - time.monotonic()
+            if wait > 0:
+                await asyncio.sleep(wait)
+            self.last_call[model] = time.monotonic()
 
     async def step(
         self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]
@@ -39,12 +54,15 @@ class LLM:
         for i, (client, model) in enumerate(self.models):
             started = False
             try:
+                await self._wait_turn(model)
                 stream = await client.chat.completions.create(
                     model=model,
                     messages=messages,  # type: ignore[arg-type]
                     tools=tools,  # type: ignore[arg-type]
                     stream=True,
                     temperature=0.2,
+                    # Qwen otherwise streams its private reasoning into the reply.
+                    extra_body={"reasoning_format": "hidden"} if "qwen" in model else None,
                 )
                 calls: dict[int, ToolCall] = {}
                 async for chunk in stream:  # type: ignore[union-attr]
