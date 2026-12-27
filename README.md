@@ -87,7 +87,7 @@ How these were counted: the full run of 51 (`2026-12-27T1130-qwen4-nvidia.json`)
 **Known failures:** "make it two" on an empty cart (official 39) and "kuch accha sa khilao" (h4): Genie picked a dish and previewed it instead of asking which one. Nothing is ordered without the user's yes, so no rule is broken, but it should ask. Free-tier limits are the other risk: at peak, Genie can answer "model is busy" (it falls back across four models first).
 
 ## Tests
-103 tests against real Postgres (also run by GitHub Actions on every push); only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
+117 tests against real Postgres (also run by GitHub Actions on every push); only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
 
 ## AI usage log
 | Date | Tool | Used for | What I checked or changed |

@@ -11,13 +11,20 @@ from typing import Any
 from mcp import Client
 
 from app.agent.constraints import Constraints
-from app.agent.gate import Gate
+from app.agent.gate import Gate, is_edit
 from app.agent.llm import LLM
 from app.agent.prompt import system_prompt
 
 MAX_TOOL_CALLS = 10
 # What the model sees of a stored message. "gate" and "event" are our own bookkeeping.
 MODEL_KEYS = {"role", "content", "tool_calls", "tool_call_id"}
+ASK_WHICH_DISH = json.dumps(
+    {
+        "code": "NOTHING_TO_EDIT",
+        "message": "The cart is empty, so there is nothing to change.",
+        "next_step": "Ask the user which dish they mean. Do not pick one for them.",
+    }
+)
 NOT_CONFIRMED = json.dumps(
     {
         "code": "USER_CONFIRMATION_NEEDED",
@@ -82,7 +89,12 @@ async def run_turn(
         if msg.get("role") == "user":
             constraints.update(msg.get("content") or "")
     constraints.update(user_text)
-    gate = Gate(preview_pending=gate_state(history), user_text=user_text)
+    first_message = not any(m.get("role") == "user" for m in history)
+    cart_empty = False
+    if first_message and is_edit(user_text):
+        cart = await client.call_tool("view_cart", {})
+        cart_empty = not (cart.structured_content or {}).get("items")
+    gate = Gate(gate_state(history), user_text, first_message, cart_empty)
 
     listed = await client.list_tools()
     tools = [
@@ -91,7 +103,7 @@ async def run_turn(
             "function": {
                 "name": t.name,
                 "description": t.description,
-                "parameters": t.input_schema,
+                "parameters": simple_schema(t.input_schema),
             },
         }
         for t in listed.tools
@@ -178,6 +190,9 @@ async def _run_tool(
             None,
         )
     args = constraints.apply(name, args)
+
+    if name == "add_to_cart" and gate.ask_which_dish:
+        return (ASK_WHICH_DISH, None, None)
 
     if name == "place_order" and not gate.open:
         return (

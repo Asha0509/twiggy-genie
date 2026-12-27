@@ -1,7 +1,7 @@
 import pytest
 
 from app.agent.constraints import Constraints
-from app.agent.gate import Gate, is_yes
+from app.agent.gate import Gate, is_edit, is_yes
 from app.agent.loop import simple_schema
 
 
@@ -141,3 +141,28 @@ def test_reasoning_options_match_the_provider() -> None:
     assert _reasoning("qwen/qwen3.8-27b", groq) == {"extra_body": {"reasoning_format": "hidden"}}
     assert _reasoning("qwen/qwen4-35b-a3b", nvidia) == {}
     assert _reasoning("openai/gpt-oss-20b", groq) == {"reasoning_effort": "low"}
+
+
+@pytest.mark.parametrize(
+    ("text", "edit"),
+    [
+        ("make it two", True),
+        ("one more please", True),
+        ("ek aur", True),
+        ("remove the dosa", True),
+        ("swap the paneer for something less spicy", True),
+        ("do kar do", True),
+        ("chicken biryani for two", False),
+        ("something nice", False),
+        ("order something spicy under 300", False),
+    ],
+)
+def test_edit_requests(text: str, edit: bool) -> None:
+    assert is_edit(text) == edit
+
+
+def test_an_edit_that_opens_a_chat_with_an_empty_cart_must_ask() -> None:
+    assert Gate(False, "make it two", first_message=True, cart_empty=True).ask_which_dish
+    assert not Gate(False, "make it two", first_message=False, cart_empty=True).ask_which_dish
+    assert not Gate(False, "make it two", first_message=True, cart_empty=False).ask_which_dish
+    assert not Gate(False, "paneer for two", first_message=True, cart_empty=True).ask_which_dish

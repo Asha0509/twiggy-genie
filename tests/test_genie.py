@@ -118,3 +118,21 @@ def test_chat_history_is_private(base_url: str, make_user: MakeUser) -> None:
     )
     assert [m["text"] for m in mine.json()] == ["hi", "Hello!"]
     assert theirs.json() == []
+
+
+def test_an_edit_on_an_empty_cart_asks_instead_of_guessing(
+    base_url: str, make_user: MakeUser
+) -> None:
+    _, token = make_user(diet="veg")
+    model = ScriptedLLM(
+        [
+            [("add_to_cart", {"dish_id": "D0001", "quantity": 2})],
+            "Which dish would you like two of?",
+        ]
+    )
+    api._llm = model  # type: ignore[assignment]
+    turn(base_url, token, str(uuid.uuid4()), "make it two")
+    refusal = [m for m in model.seen[1] if m["role"] == "tool"][-1]["content"]
+    assert "NOTHING_TO_EDIT" in refusal
+    cart = httpx2.get(f"{base_url}/api/cart", headers={"Authorization": f"Bearer {token}"}).json()
+    assert cart["items"] == []

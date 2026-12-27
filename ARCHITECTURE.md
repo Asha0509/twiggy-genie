@@ -42,6 +42,7 @@ A model can be talked into anything: an injected menu line saying "pre-approved"
 ## How Genie decides to ask or act
 - **Act** when the profile and the message settle the order: search, pick dishes, add them, preview. Diet, allergens, city and address come from the profile, so Genie never asks for them.
 - **Ask one question** only when the answer changes the order and nothing settles it: a vague wish ("something nice": it offers 2 or 3 options), an edit with nothing to edit ("make it two" on an empty cart), or a dish that does not exist (it offers the closest match). This is guided by the prompt (`agent/prompt.py`).
+- **Nothing to edit, so ask.** If a chat opens with an edit ("make it two", "ek aur") and the cart is empty, `gate.py` refuses `add_to_cart` with `NOTHING_TO_EDIT`, so the model must ask which dish instead of guessing one. Later in a chat the same words may refer to a dish Genie just named, so the check applies only to the first message.
 - **Always stop before ordering.** This one is code, not prompt: `agent/gate.py` blocks `place_order` unless the user's latest message came after the latest preview and is a clear yes. Anything else ("yes but no onions", "wait", "haan, ek aur add karo") is not a yes. A blocked call returns `USER_CONFIRMATION_NEEDED` to the model.
 - **Limits the user states stick.** `agent/constraints.py` reads "under 300", "300 se kam", "no peanuts" from every user message and adds them to every search and preview, so a later "make it two" cannot drift over the limit. "Within 30 minutes" is time, not money.
 
