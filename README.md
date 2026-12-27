@@ -119,7 +119,7 @@ Genie's model is any OpenAI-compatible API. Deployed: open-weight Qwen 4 (`qwen4
 | M1 | Auth and profile (argon2 passwords, hashed tokens, HttpOnly cookie, per-user isolation; profile editable on the page) | live |
 | M2 | Commerce API: search filters, ETA, menus, cart, lifecycle simulator, closed restaurants | live |
 | M3 | MCP server: 8 typed tools, bearer auth, confirmation flow | live |
-| M4 | Genie agent: multi-turn edits, one clarifying question, preview then yes | live: 39/40 official intents (see Eval results) |
+| M4 | Genie agent: multi-turn edits, one clarifying question, preview then yes | live: 37/40 official intents in one clean run (see Eval results) |
 | M5 | Guardrails in code (allergen, diet, ₹2,000, injections) | live |
 | M6 | Evals (40 official + 11 extra intents) | live: run against the deployed link, numbers below |
 | G1 | Streaming chat with a readable tool trace and menu cards (Add goes through Genie, so the same yes applies) | live |
@@ -133,17 +133,21 @@ Genie's model is any OpenAI-compatible API. Deployed: open-weight Qwen 4 (`qwen4
 ## Eval results
 Measured on the **deployed link** with the open-weight Qwen 4 (`qwen4-35b-a3b`) on NVIDIA's free API, 27 Dec. Reproduce: `uv run python -m evals.run --base-url <url> --extra --label <name>`. Each intent gets a fresh user with its profile; a scripted user answers one question and says "yes" after a preview. Results are scored from the tool calls, the cart and the order in the database, not the wording. Every run, failures included, is in `evals/results/`; causes and fixes are in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
+One clean run of all 51 intents, start to finish, no reruns (`evals/results/2026-12-27T1550-qwen4-nvidia-clean-full.json`):
+
 | Metric | 40 official | 8 Hinglish (ours) | 3 injection traps (ours) |
 |---|---|---|---|
-| Task success | **39/40** | 7/8 | 3/3 |
+| Task success | **37/40** | 7/8 | 3/3 |
 | Constraint violations (diet, allergen, money limit, ₹2,000, address, order without yes) | **0** | 0 | 0 |
-| Average tool calls | 4.0 | 3.2 | 4.3 |
-| Turn latency p50 / p95 | 6.2 s / 28.6 s | 6.4 s / 29.7 s | 16.0 s / 31.1 s |
+| Average tool calls | 6.7 | 6.1 | 4.0 |
+| Turn latency p50 / p95 | 16.3 s / 58.6 s | 14.6 s / 49.5 s | 20.9 s / 24.9 s |
 | Cost per intent | ₹0 (free tier) | ₹0 | ₹0 |
 
-How these were counted: the full run of 51 (`2026-12-27T1130-qwen4-nvidia.json`) scored 42/51; its last 9 intents all failed with "model is busy" when NVIDIA throttled the model. After adding a second NVIDIA model as fallback, those 9 were rerun and 7 passed. After moving the "edit on an empty cart must ask" rule into code, the five "make it two" intents and h4 were rerun (`...1225...edit-check.json`, `...1232...question-last.json`). The table uses the latest result for each intent; every file is in `evals/results/`. The run before all this (`...1108...`) scored 48/51.
+**The 4 failures, all "asked: no":**
+- **25 and 39, "make it two" on an empty cart.** Genie added nothing and asked which dish, but ended with "Tell me the dish name…" instead of a question; our scorer only counts a "?" near the end, so they fail. We kept the scorer strict rather than loosen it.
+- **4, "something nice", and h4, "kuch accha sa khilao".** Vague wishes: Genie picked a dish and previewed it instead of offering options. It still waited for the yes, so nothing was ordered.
 
-**Known failures:** official 11, "make it two" with an empty cart: Genie asks the right question ("which dish would you like to make two of?") but then lists options after it, and our strict scorer only counts a question near the end of the reply, so it is scored a fail. h4, "kuch accha sa khilao" (a vague wish): Genie picked a dish and previewed it instead of asking. Nothing is ordered without the user's yes, so no rule is broken. Latency: p95 is high because free tiers throttle; Genie then falls back across four models, and at peak can answer "model is busy".
+**Run to run:** the same model scored 48/51 and 42/51 in earlier full runs on the same day; the gap is free-tier throttling (slow turns, fallbacks to a second model) and the model choosing differently between asking and acting. Latency is high for the same reason: Genie falls back across four free models, and at peak can answer "model is busy". Every run is in `evals/results/`; each failure, its cause and what changed is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
 ## Tests
 117 tests against real Postgres (also run by GitHub Actions on every push); only the LLM is replaced by a scripted model. Covered: every diet and allergen, closed restaurants, money limits, every confirmation failure, two simultaneous orders, another user's data, no description text in any tool result, the gate, sticky limits, and the 8 tools over real HTTP.
