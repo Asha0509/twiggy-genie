@@ -16,7 +16,7 @@ flowchart LR
     SV["services/<br/>users, catalog, cart, orders"]
     RU["rules.py<br/>pure functions"]
   end
-  LLM[(Groq: gpt-oss-120b,<br/>qwen3.8 fallback)]
+  LLM[(Mistral Small;<br/>Groq fallbacks)]
   DB[(Neon Postgres)]
 
   C1 -->|Bearer token| MCP
