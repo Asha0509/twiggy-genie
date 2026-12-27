@@ -41,13 +41,17 @@ class Run:
         self.turns: list[dict[str, Any]] = []
 
     def say(self, text: str) -> dict[str, Any]:
-        start = time.monotonic()
-        r = httpx2.post(
-            f"{self.base}/api/chat",
-            json={"chat_id": self.chat_id, "message": text},
-            headers=self.headers,
-            timeout=180,
-        )
+        while True:
+            start = time.monotonic()
+            r = httpx2.post(
+                f"{self.base}/api/chat",
+                json={"chat_id": self.chat_id, "message": text},
+                headers=self.headers,
+                timeout=180,
+            )
+            if r.status_code != 429:  # our own per-IP chat limit: wait, then send again
+                break
+            time.sleep(15)
         r.raise_for_status()
         events = [json.loads(x[6:]) for x in r.text.splitlines() if x.startswith("data: ")]
         turn = {
@@ -204,7 +208,8 @@ def main() -> None:
         print(
             f"{mark} {str(intent['id']):>4} {intent['text'][:50]:<50} "
             f"tools={result['tool_calls']} {result['violations'] or ''}"
-            f"{'' if result['success'] else result['checks']}"
+            f"{'' if result['success'] else result['checks']}",
+            flush=True,  # progress shows in a log while the run is going
         )
         time.sleep(args.pause)
 
