@@ -171,6 +171,13 @@ Genie's model is any OpenAI-compatible API. Deployed: open-weight Qwen 4 (`qwen4
 | B3 | Time-of-day suggestions (blank search, opening chips) | live |
 | B4 | Group orders | not started |
 
+**Added beyond the brief, and why**
+- **Menu cards with an Add button.** People decide faster by seeing dishes than by reading a list. Add sends a message through Genie instead of calling the cart directly, so it gets the same checks and the same yes.
+- **Order history and "Order again".** Reordering is the most common food order; one tap starts it, and the past restaurants also rank first in a blank search (G2).
+- **Editable profile** (address, diet, allergens, budget). Every rule reads the profile, so the user must be able to fix it without a new account.
+- **Rate limits** (per IP, per minute: 10 logins, 12 chat messages, 60 new accounts, 120 test tokens). The app is public and runs on free tiers: they stop password guessing and stop one caller from using up the model quota for everyone.
+- **Model fallbacks** (four free models across two providers). Free tiers throttle; one busy model should not take Genie down.
+
 ## Eval results
 Measured on the **deployed link** with the open-weight Qwen 4 (`qwen4-35b-a3b`) on NVIDIA's free API, 27 Dec. Reproduce: `uv run python -m evals.run --base-url <url> --extra --label <name>`. Each intent gets a fresh user with its profile; a scripted user answers one question and says "yes" after a preview. Results are scored from the tool calls, the cart and the order in the database, not the wording. Every run, failures included, is in `evals/results/`; causes and fixes are in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 

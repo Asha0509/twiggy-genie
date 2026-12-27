@@ -185,8 +185,17 @@ function showStarters(show) {
   );
 }
 
+// Models write **bold**; show it as bold. Built from text nodes, never innerHTML, so a
+// reply cannot inject markup.
+function showText(node, text) {
+  node.replaceChildren(
+    ...text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? el("b", { textContent: part }) : part)),
+  );
+}
+
 function addMessage(who, text) {
-  const node = el("li", { className: `msg ${who}`, textContent: text });
+  const node = el("li", { className: `msg ${who}` });
+  showText(node, text);
   $("#log").append(node);
   node.scrollIntoView({ block: "end" });
   return node;
@@ -310,7 +319,7 @@ async function send(text) {
         const event = JSON.parse(part.slice(6));
         if (event.type === "text") {
           full += event.text;
-          reply.textContent = full;
+          showText(reply, full);
         } else if (event.type === "tool") {
           // Each tool note sits between the reply before it and the reply after it.
           reply.classList.remove("thinking");
@@ -478,7 +487,7 @@ if (Recognition) {
 
 function speak(text) {
   if (!window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(text.replaceAll("₹", "rupees "));
+  const u = new SpeechSynthesisUtterance(text.replaceAll("**", "").replaceAll("₹", "rupees "));
   u.lang = "en-IN";
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
