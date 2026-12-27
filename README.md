@@ -5,6 +5,17 @@
 
 **Live app:** https://twiggy-genie-8i2f.onrender.com · **MCP endpoint:** `/mcp` (Streamable HTTP, bearer token)
 
+## Tech stack
+| Layer | Choice | Why |
+|---|---|---|
+| Backend | Python 3.12, FastAPI, SQLAlchemy 2, Pydantic | One Pydantic model gives validation, REST types and the MCP tool schema |
+| MCP server | Official `mcp` SDK v2, Streamable HTTP, bearer tokens | The transport Claude, ChatGPT and Cursor connect to remotely |
+| Database | Postgres on Neon | Row locks make "one confirmation ID, one order" safe under races |
+| Agent model | Open-weight Qwen 4 on NVIDIA's free API, Groq fallbacks, via the `openai` client | Any OpenAI-compatible model works; ₹0 to run |
+| Web page | Plain HTML, CSS and JavaScript, server-sent events | No build step; streaming chat, live bill, live tracking |
+| Quality | pytest on real Postgres, ruff, mypy, GitHub Actions | 118 tests on every push |
+| Hosting | Render (app), Neon (database) | Free tiers |
+
 ## The problem
 In 2026 Indian food apps open their catalogues to AI assistants over MCP. A user tells Claude, ChatGPT or Twiggy's own chat:
 
@@ -30,7 +41,21 @@ And it is not only our model: any assistant can call the tools, so the safety ca
 
 Three pieces, one set of rules: a **commerce backend**, an **MCP server** with 8 tools, and **Genie**, a web chat agent that is just another MCP client of the same server.
 
-## Architecture at a glance
+## User flow
+```mermaid
+flowchart LR
+  S([Open the site]) --> P[Try it as a guest<br/>or log in]
+  P --> M[Tell Genie what you want<br/>'spicy veg under 300']
+  M --> G[Genie searches and<br/>fills the bill]
+  G --> V[Preview: dishes, total,<br/>ETA, address]
+  V -->|"change it"| M
+  V -->|"yes"| O[Order placed]
+  O --> T[Live tracking]
+  T --> H[Orders: history and<br/>'Order again']
+```
+Outside assistants follow the same path through tools: search, add, preview, then place with the confirmation ID once the user says yes. Rules can block any step (a peanut dish never reaches the bill); the yes is the only way past the preview.
+
+## Architecture
 ```mermaid
 flowchart LR
   A[Claude, ChatGPT,<br/>any MCP client] -->|bearer token| MCP
@@ -50,9 +75,11 @@ flowchart LR
   SV --> RU
   SV --> DB[(Postgres, Neon)]
 ```
-**High-level design.** REST (for the page) and MCP (for assistants) are thin doors into one service layer; only `services/` writes to the database and only `rules.py` decides what is allowed. Genie does not import the services: it calls `/mcp` with the user's token, so it cannot do anything an outside assistant could not.
+### High-level design (HLD)
+REST (for the page) and MCP (for assistants) are thin doors into one service layer; only `services/` writes to the database and only `rules.py` decides what is allowed. Genie does not import the services: it calls `/mcp` with the user's token, so it cannot do anything an outside assistant could not.
 
-**Low-level design.** How one order moves:
+### Low-level design (LLD)
+How one order moves through the tools:
 ```mermaid
 sequenceDiagram
   participant C as Any MCP client
@@ -71,7 +98,21 @@ sequenceDiagram
 ```
 Genie adds two code checks in front of the model: `constraints.py` turns stated limits ("under 300", "300 se kam", "within 30 min") into tool arguments for the whole chat, and `gate.py` holds `place_order` until a real yes. Order status (placed → preparing → out for delivery → delivered) is computed from the clock, not stored. Data model, request paths and trade-offs: [ARCHITECTURE.md](ARCHITECTURE.md).
 
+Inside the service layer:
+| Module | One job |
+|---|---|
+| `rules.py` | Pure functions: diet and allergen check, ETA, order status, second-confirmation threshold |
+| `services/catalog.py` | Search and menus, already filtered for this user |
+| `services/cart.py` | One cart per user; every change bumps its version |
+| `services/orders.py` | Preview (issues the ID), place (locks, re-checks, uses the ID), track, cancel |
+| `mcp_server.py` / `api.py` | Thin doors: read the user from the token, call a service, return its Pydantic model |
+| `agent/` | Genie: `loop.py` (one chat turn), `llm.py` (model and fallbacks), `constraints.py` (stated limits), `gate.py` (the yes), `prompt.py` |
+
 <img src="docs/img/welcome.png" alt="Twiggy Genie welcome page" width="720">
+
+## Conclusion
+Twiggy Genie is small on purpose: one set of rules, three ways in. The design choice that matters is where safety lives. A prompt can be ignored, injected or forgotten; a check in the service layer cannot. So the same guarantees hold whether the caller is Claude, ChatGPT, the hidden tests or our own Genie, and the evals show it: across 51 intents on the live link, the model sometimes chose to act where it should have asked, but it never broke a rule (0 violations).
+
 
 ## Try it
 **Web:** open the live app and press *Start ordering* (a guest profile), or log in:
