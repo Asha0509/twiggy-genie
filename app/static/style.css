@@ -504,3 +504,10 @@ dialog.sheet .actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
 .orders .add:hover { background: var(--ink); color: var(--paper); }
 .orders .empty { color: var(--ink-3); }
 @media (max-width: 640px) { .bar .ghost { padding-inline: 0.45rem; } }
+
+/* How to connect an assistant, for first-time visitors */
+.mcp { margin-top: 1.2rem; color: var(--ink-2); font-size: 0.88rem; max-width: 28rem; }
+.mcp summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.mcp p { margin: 0.5rem 0 0; line-height: 1.55; }
+.mcp code { font: 0.8rem var(--mono); background: var(--card); border: 1px solid var(--rule); padding: 0 0.25rem; }
+.mcp a { color: var(--chilli); }
