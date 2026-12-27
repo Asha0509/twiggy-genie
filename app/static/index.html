@@ -80,6 +80,7 @@
     <header class="bar">
       <p class="brand">twiggy<span>genie</span></p>
       <p class="who" id="who"></p>
+      <button class="ghost" id="show-orders">Orders</button>
       <button class="ghost" id="edit-profile">Profile</button>
       <button class="ghost" id="new-chat" title="Start a new chat">New chat</button>
       <button class="ghost" id="logout">Log out</button>
@@ -127,6 +128,12 @@
       <label class="speak"><input type="checkbox" id="speak"> Read replies aloud</label>
     </aside>
   </div>
+
+  <dialog id="orders-dialog" class="sheet" aria-labelledby="orders-title">
+    <h2 id="orders-title">Your orders</h2>
+    <ol id="orders-list" class="orders"></ol>
+    <div class="actions"><button class="ghost" type="button" id="orders-close">Close</button></div>
+  </dialog>
 
   <dialog id="profile-dialog" class="sheet" aria-labelledby="profile-title">
     <form id="profile" method="dialog">

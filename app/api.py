@@ -179,6 +179,11 @@ def place(data: PlaceIn, user: Me, db: Db) -> schemas.PlaceOut:
     return orders.place(db, user, data.confirmation_id)
 
 
+@router.get("/orders")
+def history(user: Me, db: Db) -> list[schemas.OrderOut]:
+    return orders.history(db, user)
+
+
 @router.get("/orders/latest")
 def latest(user: Me, db: Db) -> schemas.OrderOut:
     return orders.track(db, user)

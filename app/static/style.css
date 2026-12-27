@@ -488,3 +488,19 @@ dialog.sheet::backdrop { background: rgb(30 24 18 / 0.35); }
 dialog.sheet h2 { font: 500 1.5rem var(--serif); margin: 0 0 0.3rem; }
 dialog.sheet form { display: grid; gap: 0.8rem; }
 dialog.sheet .actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+
+/* Order history */
+.orders { list-style: none; margin: 0.6rem 0 1rem; padding: 0; max-height: 60vh; overflow: auto; }
+.orders li { padding: 0.75rem 0; border-top: 1px dashed var(--rule); display: grid; gap: 0.2rem; }
+.orders li:first-child { border-top: 0; }
+.orders header { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.orders header b { font: 500 1.05rem var(--serif); }
+.orders .status { font: 0.72rem var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.05em; }
+.orders .status.cancelled { color: var(--chilli); }
+.orders .status.delivered { color: var(--leaf); }
+.orders .when { margin: 0; color: var(--ink-3); font: 0.78rem var(--mono); }
+.orders .what { margin: 0 0 0.3rem; font-size: 0.88rem; }
+.orders .add { justify-self: start; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 0.2rem 0.75rem; font: 600 0.75rem var(--sans); cursor: pointer; }
+.orders .add:hover { background: var(--ink); color: var(--paper); }
+.orders .empty { color: var(--ink-3); }
+@media (max-width: 640px) { .bar .ghost { padding-inline: 0.45rem; } }

@@ -236,6 +236,16 @@ def track(db: Session, user: User, order_id: str | None = None) -> schemas.Order
     return _order_out(db, _find(db, user, order_id))
 
 
+def history(db: Session, user: User, limit: int = 20) -> list[schemas.OrderOut]:
+    stmt = (
+        select(Order)
+        .where(Order.user_id == user.id)
+        .order_by(Order.placed_at.desc())
+        .limit(limit)
+    )
+    return [_order_out(db, order) for order in db.scalars(stmt)]
+
+
 def cancel(db: Session, user: User, order_id: str) -> schemas.OrderOut:
     order = _find(db, user, order_id, lock=True)
     status = _status(order, datetime.now(UTC))

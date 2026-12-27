@@ -64,7 +64,7 @@ Genie's model is any OpenAI-compatible API. Deployed: open-weight `gpt-oss-120b`
 | M5 | Guardrails in code (allergen, diet, ₹2,000, injections) | live |
 | M6 | Evals (40 official + 11 extra intents) | partial: runner built; numbers pending the model key |
 | G1 | Streaming chat with a readable tool trace and menu cards (Add goes through Genie, so the same yes applies) | live |
-| G2 | Memory from past orders ("my usual") | partial: blank search ranks past restaurants first |
+| G2 | Memory from past orders: order history with "Order again", and blank search ranks past restaurants first ("You ordered here before") | live |
 | G3 | Live tracking pushed into the page (SSE) | live |
 | B1 | Hinglish (limits, yes words, replies) | partial: built; Hinglish evals pending |
 | B2 | Voice: speak an order, hear replies (browser speech) | partial: built; same gate applies |

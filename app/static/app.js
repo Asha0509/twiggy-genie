@@ -498,6 +498,50 @@ $("#new-chat").addEventListener("click", () => {
   $("#text").focus();
 });
 
+// Order history (G2): "Order again" asks Genie, so menus, rules and the yes are checked afresh.
+$("#show-orders").addEventListener("click", async () => {
+  const list = $("#orders-list");
+  list.replaceChildren(el("li", { className: "empty", textContent: "Loading…" }));
+  $("#orders-dialog").showModal();
+  try {
+    const past = await api("/api/orders");
+    list.replaceChildren(
+      ...(past.length
+        ? past.map((o) =>
+            el(
+              "li",
+              {},
+              el(
+                "header",
+                {},
+                el("b", { textContent: o.restaurant_name }),
+                el("span", { className: `status ${o.status.toLowerCase()}`, textContent: STATUS_LABEL[o.status] }),
+              ),
+              el("p", {
+                className: "when",
+                textContent: `${new Date(o.placed_at).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · ${rupees(o.total)}`,
+              }),
+              el("p", { className: "what", textContent: o.items.map((i) => `${i.quantity}× ${i.name}`).join(", ") }),
+              el("button", {
+                type: "button",
+                className: "add",
+                textContent: "Order again",
+                onclick: () => {
+                  $("#orders-dialog").close();
+                  const lines = o.items.map((i) => `${i.quantity}× ${i.name} (${i.dish_id})`).join(", ");
+                  send(`Order again from ${o.restaurant_name}: ${lines}`);
+                },
+              }),
+            ),
+          )
+        : [el("li", { className: "empty", textContent: "No orders yet. Your first one will show up here." })]),
+    );
+  } catch (err) {
+    list.replaceChildren(el("li", { className: "error", textContent: err.message }));
+  }
+});
+$("#orders-close").addEventListener("click", () => $("#orders-dialog").close());
+
 $("#edit-profile").addEventListener("click", async () => {
   await fillOptions();
   const form = $("#profile");

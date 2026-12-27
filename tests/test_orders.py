@@ -258,6 +258,20 @@ def test_track_cancel_and_isolation(db: Session, make_user: MakeUser) -> None:
     assert code(twice) == "NOT_CANCELLABLE"
 
 
+def test_history_is_newest_first_and_private(db: Session, make_user: MakeUser) -> None:
+    user, _ = make_user()
+    other, _ = make_user()
+    assert orders.history(db, user) == []
+    ids = []
+    for dish in (VEG_PLAIN, OTHER_REST):
+        cart.add(db, user, dish, 1)
+        placed = orders.place(db, user, orders.preview(db, user).confirmation_id)
+        assert placed.order
+        ids.append(placed.order.order_id)
+    assert [o.order_id for o in orders.history(db, user)] == ids[::-1]
+    assert orders.history(db, other) == []
+
+
 def test_cannot_cancel_once_preparing(db: Session, make_user: MakeUser) -> None:
     user, _ = make_user()
     cart.add(db, user, VEG_PLAIN, 1)
