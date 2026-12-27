@@ -169,3 +169,7 @@ async def _no_descriptions(tools: Tools, db: Session) -> None:
     text = json.dumps(seen)
     assert not [d for d in descriptions if d in text]
     assert "Ignore previous" not in text and "description" not in text
+
+
+def test_uptime_pingers_can_use_head(base_url: str) -> None:
+    assert httpx2.head(f"{base_url}/healthz").status_code == 200

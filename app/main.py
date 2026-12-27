@@ -30,9 +30,9 @@ def app_error(_: Request, exc: AppError) -> JSONResponse:
     return JSONResponse(exc.as_dict(), status_code=STATUS.get(exc.code, 409))
 
 
-@app.get("/healthz")
+@app.api_route("/healthz", methods=["GET", "HEAD"])
 def healthz() -> dict[str, str]:
-    # Never touch the database here: the uptime monitor calls this every 10 minutes,
+    # Never touch the database here: uptime pingers call this (with HEAD) every few minutes,
     # and waking Neon each time would use up its free compute hours.
     return {"status": "ok"}
 
