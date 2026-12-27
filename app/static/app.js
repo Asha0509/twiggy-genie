@@ -185,11 +185,18 @@ function showStarters(show) {
   );
 }
 
-// Models write **bold**; show it as bold. Built from text nodes, never innerHTML, so a
-// reply cannot inject markup.
+// Models write **bold**, *italic* and `code`; show them plainly. Built from text nodes,
+// never innerHTML, so a reply cannot inject markup.
 function showText(node, text) {
+  const parts = text.replace(/`([^`\n]+)`/g, "$1").split(/(\*\*.+?\*\*|\*[^*\s][^*\n]*\*)/g);
   node.replaceChildren(
-    ...text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? el("b", { textContent: part }) : part)),
+    ...parts.map((p) =>
+      p.length > 4 && p.startsWith("**") && p.endsWith("**")
+        ? el("b", { textContent: p.slice(2, -2) })
+        : p.length > 2 && p.startsWith("*") && p.endsWith("*")
+          ? el("i", { textContent: p.slice(1, -1) })
+          : p,
+    ),
   );
 }
 
@@ -475,6 +482,11 @@ if (Recognition) {
       $("#text").value = [...e.results].map((r) => r[0].transcript).join(" ");
       autosize();
     };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        $("#text").placeholder = "Microphone is blocked. Allow it in the address bar, or type.";
+      }
+    };
     rec.onend = () => {
       mic.classList.remove("on");
       rec = null;
@@ -487,7 +499,7 @@ if (Recognition) {
 
 function speak(text) {
   if (!window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(text.replaceAll("**", "").replaceAll("₹", "rupees "));
+  const u = new SpeechSynthesisUtterance(text.replace(/[*`]/g, "").replaceAll("₹", "rupees "));
   u.lang = "en-IN";
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
