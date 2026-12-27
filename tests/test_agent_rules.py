@@ -131,3 +131,12 @@ def test_rate_limit_is_found_inside_exception_groups() -> None:
     limited = RateLimitError("busy", response=response, body=None)
     assert _rate_limited(ExceptionGroup("mcp", [ExceptionGroup("task", [limited])]))
     assert not _rate_limited(ValueError("other"))
+
+
+def test_reasoning_options_match_the_provider() -> None:
+    from app.agent.llm import _reasoning
+
+    groq, nvidia = "https://api.groq.com/openai/v1", "https://integrate.api.nvidia.com/v1"
+    assert _reasoning("qwen/qwen3.8-27b", groq) == {"extra_body": {"reasoning_format": "hidden"}}
+    assert _reasoning("qwen/qwen4-35b-a3b", nvidia) == {}
+    assert _reasoning("openai/gpt-oss-20b", groq) == {"reasoning_effort": "low"}

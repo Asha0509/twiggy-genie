@@ -22,9 +22,10 @@ class ToolCall:
     arguments: str  # JSON text, as the model wrote it
 
 
-def _reasoning(model: str) -> dict[str, Any]:
+def _reasoning(model: str, base_url: str) -> dict[str, Any]:
     """Keep reasoning models short and private: free tiers count their hidden tokens too."""
-    if "qwen" in model:  # otherwise Qwen streams its reasoning into the reply
+    # Groq-only option (NVIDIA rejects it); otherwise Groq's Qwen streams reasoning into the reply.
+    if "qwen" in model and "groq" in base_url:
         return {"extra_body": {"reasoning_format": "hidden"}}
     if "gpt-oss" in model:  # ordering food needs little deliberation
         return {"reasoning_effort": "low"}
@@ -70,7 +71,7 @@ class LLM:
                     tools=tools,  # type: ignore[arg-type]
                     stream=True,
                     temperature=0.2,
-                    **_reasoning(model),
+                    **_reasoning(model, str(client.base_url)),
                 )
                 calls: dict[int, ToolCall] = {}
                 async for chunk in stream:  # type: ignore[union-attr]

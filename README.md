@@ -50,7 +50,7 @@ uv run uvicorn app.main:app --reload
 uv run pytest                     # wipes and re-seeds TEST_DATABASE_URL, never DATABASE_URL
 uv run ruff check . && uv run mypy app tests evals
 ```
-Genie's model is any OpenAI-compatible API. Deployed: open-weight `gpt-oss-120b` on Groq's free tier, falling back to `qwen3.8-27b` and `gpt-oss-20b` when it is busy; Ollama works locally. Accounts, keys and deployment: [docs/SETUP.md](docs/SETUP.md).
+Genie's model is any OpenAI-compatible API. Deployed: open-weight Qwen 4 (`qwen4-35b-a3b`) on NVIDIA's free developer API, falling back to `qwen3.8-27b` and `gpt-oss-20b` on Groq's free tier; Ollama works locally. Accounts, keys and deployment: [docs/SETUP.md](docs/SETUP.md).
 
 ## Feature status
 "Live" means it works on the deployed link.
